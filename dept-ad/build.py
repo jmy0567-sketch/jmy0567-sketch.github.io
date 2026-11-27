@@ -87,8 +87,8 @@ footer b{color:#fff}footer a{color:#f3d9a8}
 NAV = [('index.html', '홈', 'home'), ('booth.html', '홍보부스', 'booth'), ('cheonan.html', '천안 센터시티', 'cheonan'),
        ('jinju.html', '진주점', 'jinju'), ('index.html#cases', '집행 사례', 'cases'), ('index.html#contact', '문의', 'contact')]
 
-DISCLAIMER = ('드림애드컴은 갤러리아 백화점 천안 센터시티점·진주점의 광고 매체와 홍보부스를 대행하는 광고 회사입니다. '
-              '이 사이트는 한화갤러리아의 공식 홈페이지가 아닙니다.')
+DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점·천안 센터시티점의 공식 광고 대행사입니다. '
+              '이 사이트는 드림애드컴이 운영하며, 한화갤러리아 홈페이지가 아닙니다.')
 
 
 def page(fn, key, title, desc, img, body, faq=None, crumb=None):
@@ -138,13 +138,13 @@ def page(fn, key, title, desc, img, body, faq=None, crumb=None):
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="index.html">드림애드컴<small>백화점 홍보부스 · 광고 대행</small></a><nav aria-label="메뉴">{nav}</nav></div></header>
+<header><div class="wrap"><a class="brand" href="index.html">드림애드컴<small>갤러리아 진주점 · 천안 센터시티 공식 광고 대행사</small></a><nav aria-label="메뉴">{nav}</nav></div></header>
 <main>
 {body}
 {faq_html}
 </main>
 <footer><div class="wrap">
-<p><b>주식회사 드림애드컴</b> · 백화점 홍보부스·광고 대행<br>대표전화 <a href="{TEL_LINK}">{TEL}</a> · 이메일 <a href="mailto:ad3611@naver.com">ad3611@naver.com</a><br>본사 충남 천안시 서북구 불당34길 3-16</p>
+<p><b>주식회사 드림애드컴</b> · 갤러리아 진주점·천안 센터시티 공식 광고 대행사<br>대표전화 <a href="{TEL_LINK}">{TEL}</a> · 이메일 <a href="mailto:ad3611@naver.com">ad3611@naver.com</a><br>본사 충남 천안시 서북구 불당34길 3-16</p>
 <p>{DISCLAIMER} 갤러리아는 ㈜한화갤러리아의 상표입니다. 광고·부스 문의는 백화점 매장이 아닌 드림애드컴으로 해 주세요.</p>
 <p>LED 홍보차·전광판 차량은 <a href="https://jmy0567-sketch.github.io/dreamadcom/" target="_blank" rel="noopener">드림애드컴 LED 홍보차 홈페이지</a> · <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener">네이버 블로그</a></p>
 <p>© 2026 DreamAdcom</p>
@@ -193,8 +193,8 @@ home_faq = [
     ('광고비는 얼마인가요?', '지점, 매체, 기간에 따라 다릅니다. 원하시는 자리와 기간을 알려 주시면 견적을 드립니다.'),
 ]
 page('index.html', 'home',
-     '드림애드컴 | 갤러리아 백화점 홍보부스·광고 대행 (천안 센터시티·진주)',
-     '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 드림애드컴이 갤러리아 백화점 천안 센터시티점·진주점 광고를 대행합니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
+     '드림애드컴 | 갤러리아 백화점 공식 광고 대행사 (진주점·천안 센터시티)',
+     '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 갤러리아 백화점 진주점·천안 센터시티점 공식 광고 대행사 드림애드컴입니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
      'img/booth-apt.jpg', f"""
 <section class="hero"><img src="img/booth-apt.jpg" alt="백화점 엘리베이터홀 앞 아파트 분양 홍보부스">
 <div class="wrap"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
