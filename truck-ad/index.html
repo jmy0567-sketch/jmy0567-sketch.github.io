@@ -32,7 +32,17 @@
     "addressLocality": "천안시 서북구",
     "addressRegion": "충청남도",
     "addressCountry": "KR"
-   }
+   },
+   "email": "ad3611@naver.com",
+   "priceRange": "택배차 1대 월 15만 원 · 5대부터 (부가세·래핑 제작비 별도)",
+   "areaServed": {
+    "@type": "Country",
+    "name": "대한민국"
+   },
+   "sameAs": [
+    "https://blog.naver.com/dreamadcom_",
+    "https://jmy0567-sketch.github.io/dreamadcom/"
+   ]
   },
   {
    "@type": "WebPage",
@@ -68,11 +78,12 @@
    "image": "https://jmy0567-sketch.github.io/truck-ad/assets/img/delivery-ad-clinic-side.jpg",
    "offers": {
     "@type": "Offer",
+    "name": "택배차 래핑 광고 차량 1대 1개월 광고비",
+    "price": 150000,
     "priceCurrency": "KRW",
     "priceSpecification": {
-     "@type": "PriceSpecification",
-     "minPrice": 150000,
-     "maxPrice": 200000,
+     "@type": "UnitPriceSpecification",
+     "price": 150000,
      "priceCurrency": "KRW",
      "unitText": "대당 월",
      "valueAddedTaxIncluded": false
@@ -81,7 +92,12 @@
      "@type": "QuantitativeValue",
      "minValue": 5,
      "unitText": "대"
-    }
+    },
+    "description": "부가세·래핑 제작비 별도. 예: 5대 × 1개월 75만 원, 5대 × 3개월 225만 원.",
+    "seller": {
+     "@id": "https://jmy0567-sketch.github.io/truck-ad/#business"
+    },
+    "url": "https://jmy0567-sketch.github.io/truck-ad/"
    }
   },
   {
@@ -143,8 +159,30 @@
       "text": "시내버스 광고(1대 월 30만 원)의 절반 비용으로, 버스가 가지 않는 아파트 단지와 골목까지 들어갑니다."
      }
     },
-    {"@type": "Question", "name": "택배차 광고료와 래핑 제작비는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "광고료는 광고를 붙인 택배차가 운행하는 값으로 차량 1대당 월 15만 원(부가세 별도)이고, 최소 5대부터입니다. 래핑 제작비는 차량 크기에 맞춰 광고 필름을 디자인·출력·부착하는 값으로 광고료와 따로 듭니다. 제작비는 대수와 디자인에 따라 상담 때 안내해 드립니다. 1599-3611"}},
-    {"@type": "Question", "name": "5대로 한 달 하면 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "광고료는 5대 × 월 15만 원 = 75만 원이고, 부가세와 래핑 제작비는 따로입니다. 광고 기간은 월 단위로 정합니다."}}
+    {
+     "@type": "Question",
+     "name": "택배차 광고료와 래핑 제작비는 어떻게 다른가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "광고료는 광고를 붙인 택배차가 운행하는 값으로 차량 1대당 월 15만 원(부가세 별도)이고, 최소 5대부터입니다. 래핑 제작비는 차량 크기에 맞춰 광고 필름을 디자인·출력·부착하는 값으로 광고료와 따로 듭니다. 제작비는 대수와 디자인에 따라 상담 때 안내해 드립니다. 1599-3611"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "5대로 한 달 하면 얼마인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "광고료는 5대 × 월 15만 원 = 75만 원이고, 부가세와 래핑 제작비는 따로입니다. 광고 기간은 월 단위로 정합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "5대로 3개월 하면 얼마인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "광고비는 5대 × 3개월 × 월 15만 원 = 225만 원이고, 부가세와 래핑 제작비는 따로입니다."
+     }
+    }
    ]
   }
  ]
@@ -152,6 +190,12 @@
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7ff3c'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' font-family='Arial' fill='%230d0f14'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/css/style.css?v=1108c">
+<style>
+@media (max-width:560px){
+ .page-hero .hero-actions{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px}
+ .page-hero .hero-actions .btn{padding:13px 4px;font-size:15px;white-space:nowrap;justify-content:center}
+}
+</style>
 </head>
 <body data-page="delivery">
 <header id="site-header" class="site-header">
@@ -171,9 +215,11 @@
       <span class="eyebrow">매일 동네를 도는 광고판</span>
       <h1><span class="h1-kw" style="display:block;font-size:.42em;font-weight:600;letter-spacing:.02em;opacity:.85;margin-bottom:.45em">택배차 래핑 광고 · 탑차 광고</span>버스 광고 대신,<br><em>택배차에 붙이세요</em></h1>
       <p class="lead">택배차는 매일 같은 동네 골목과 아파트 단지를 돌고, 배송할 때마다 멈춰 섭니다. 그 탑차 옆면과 뒷면에 우리 광고를 붙입니다.</p>
+      <p class="hero-price" style="margin:0 0 14px;font-size:clamp(17px,4.6vw,22px);font-weight:800;color:#fff;line-height:1.4"><span style="background:#d7ff3c;color:#111;padding:2px 8px;border-radius:6px">차량 1대 월 15만 원 · 5대부터</span> <span style="font-size:.78em;font-weight:600;color:#e5e8ee;white-space:nowrap">부가세·래핑 제작비 별도</span></p>
       <div class="hero-actions">
-        <a class="btn btn-call" href="tel:15993611">1599-3611 택배차 광고 상담</a>
-        <a class="btn btn-ghost" href="#price">비용 보기</a>
+        <a class="btn btn-call" href="#contact">견적 문의</a>
+        <a class="btn btn-call" href="tel:15993611">전화 1599-3611</a>
+        <a class="btn btn-ghost" href="#cases">사례 보기</a>
       </div>
     </div>
   </section>
@@ -197,7 +243,7 @@
           </tbody>
         </table>
       </div>
-      <p style="color:#cfd4dd;max-width:760px">예) 5대 × 1개월 광고비 = <b style="color:#d7ff3c">75만 원</b> (부가세·래핑 제작비 별도). 원하시는 지역과 대수를 알려 주시면 가능한 차량을 확인해 정확한 견적을 드립니다.</p>
+      <p style="color:#cfd4dd;max-width:760px">예) 5대 × 1개월 광고비 = <b style="color:#d7ff3c">75만 원</b> (부가세·래핑 제작비 별도).<br>예) 5대 × 3개월 = <b style="color:#d7ff3c">225만 원</b> (부가세·래핑 제작비 별도) — 15만 원 × 5대 × 3개월.<br> 원하시는 지역과 대수를 알려 주시면 가능한 차량을 확인해 정확한 견적을 드립니다.</p>
     </div>
   </section>
 
@@ -218,7 +264,7 @@
     </div>
   </section>
 
-  <section class="sec-gray">
+  <section class="sec-gray" id="cases">
     <div class="wrap">
       <div class="sec-head reveal"><span class="kicker">CASES</span><h2>실제로 달리고 있는 택배차 광고</h2><p>드림애드컴이 진행한 택배차 래핑 광고 현장 사진입니다.</p></div>
       <div class="gallery">
@@ -289,6 +335,7 @@
         <details><summary>버스 광고와 비교하면 어떤가요?</summary><div class="a"><p>시내버스 광고(1대 월 30만 원)의 절반 비용으로, 버스가 가지 않는 아파트 단지와 골목까지 들어갑니다.</p></div></details>
         <details><summary>택배차 광고료와 래핑 제작비는 어떻게 다른가요?</summary><div class="a"><p>광고료는 광고를 붙인 택배차가 운행하는 값으로 차량 1대당 월 15만 원(부가세 별도)이고, 최소 5대부터입니다. 래핑 제작비는 차량 크기에 맞춰 광고 필름을 디자인·출력·부착하는 값으로 광고료와 따로 듭니다. 제작비는 대수와 디자인에 따라 상담 때 안내해 드립니다. 1599-3611</p></div></details>
         <details><summary>5대로 한 달 하면 얼마인가요?</summary><div class="a"><p>광고료는 5대 × 월 15만 원 = 75만 원이고, 부가세와 래핑 제작비는 따로입니다. 광고 기간은 월 단위로 정합니다.</p></div></details>
+        <details><summary>5대로 3개월 하면 얼마인가요?</summary><div class="a"><p>광고비는 5대 × 3개월 × 월 15만 원 = 225만 원이고, 부가세와 래핑 제작비는 따로입니다.</p></div></details>
       </div>
       <p class="note" style="text-align:center;margin-top:18px">최근 사례: <a href="https://blog.naver.com/dreamadcom_/224512259566" target="_blank" rel="noopener" style="font-weight:800">메디움 요양병원 택배차 광고</a> (병원·의원 광고로 꾸준히 쓰이는 이유)</p>
       <p class="note" style="text-align:center;margin-top:18px">더 많은 현장 이야기는 <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener" style="font-weight:800">드림애드컴 네이버 블로그</a>에서 보실 수 있습니다.</p>
@@ -342,5 +389,6 @@
 <script src="assets/js/main.js?v=1117b"></script>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){wcs_do();}</script>
+<script>/* tap-count: 네이버 애널리틱스 페이지 분석에서 nt_tap=tel|sms|kakao|sms-form 주소로 집계 */(function(){function nt(k){try{if(!window.wcs||typeof wcs_do!=="function")return;var u=location.href,s=location.search;history.replaceState(history.state,"",location.pathname+(s?s+"&":"?")+"nt_tap="+k+location.hash);wcs_do();history.replaceState(history.state,"",u)}catch(e){}}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var k=/^tel:/i.test(h)?"tel":/^sms:/i.test(h)?"sms":/kakao\.com|kakao\.me/i.test(h)?"kakao":"";if(k)nt(k)},true);document.addEventListener("submit",function(e){if(e.target.classList&&e.target.classList.contains("quick-quote"))nt("sms-form")},true)})();</script>
 </body>
 </html>

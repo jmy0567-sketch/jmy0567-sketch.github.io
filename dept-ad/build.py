@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://jmy0567-sketch.github.io/dept-ad/'
 TEL, TEL_LINK = '1599-3611', 'tel:15993611'
 SMS = 'sms:15993611?&body=' + '%5B%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D%0A%EC%A7%80%EC%A0%90%3A%20%0A%EA%B4%80%EC%8B%AC%20%EB%A7%A4%EC%B2%B4%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20'
-LASTMOD = '2026-11-17'
+LASTMOD = '2026-12-12'
 
 CSS = r"""
 :root{--ink:#14213d;--ink2:#2a3555;--cream:#f7f3ec;--paper:#fffdf9;--gold:#b8925a;--gold2:#8a6a3c;--line:#e6dfd2;--muted:#6b6f7b}
@@ -82,6 +82,10 @@ footer b{color:#fff}footer a{color:#f3d9a8}
 @media(min-width:900px){.bar{left:auto;right:18px;bottom:18px;width:360px;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12)}body{padding-bottom:0}}
 .crumb{font-size:13px;color:#d8cdb8;margin-bottom:6px}.crumb a{color:#d8cdb8}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.hero-price{margin:0 0 16px;font-size:clamp(17px,4.6vw,22px);font-weight:800;line-height:1.45}.hero-price b{background:#f3d9a8;color:#14213d;padding:2px 8px;border-radius:6px}.hero-price small{font-size:.75em;font-weight:600;color:#e9e6df;white-space:nowrap}
+.btns3{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;max-width:520px}.btns3 .btn{padding:13px 4px;font-size:15px;white-space:nowrap}
+.hero .notice.sm{font-size:11.5px;line-height:1.5;margin-top:16px;color:#bdb6a8}
+@media(max-width:560px){.hero .wrap.home{padding:34px 18px 30px}.hero .wrap.home p.lead{font-size:15px;margin-bottom:14px}}
 """
 
 NAV = [('index.html', '홈', 'home'), ('booth.html', '홍보부스', 'booth'), ('cheonan.html', '천안 센터시티', 'cheonan'),
@@ -91,16 +95,20 @@ DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점 공식 �
               '이 사이트는 드림애드컴이 운영하며, 한화갤러리아 홈페이지가 아닙니다.')
 
 
-def page(fn, key, title, desc, img, body, faq=None, crumb=None):
+def page(fn, key, title, desc, img, body, faq=None, crumb=None, extra=None):
     url = BASE + ('' if fn == 'index.html' else fn)
     graph = [
         {"@type": "LocalBusiness", "@id": BASE + "#biz", "name": "주식회사 드림애드컴", "url": BASE,
          "telephone": "+82-1599-3611", "email": "ad3611@naver.com",
+         "priceRange": "분양 홍보부스 10일 500만 원부터 (부가세 별도)",
+         "sameAs": ["https://blog.naver.com/dreamadcom_", "https://jmy0567-sketch.github.io/dreamadcom/"],
          "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구",
                      "addressRegion": "충청남도", "addressCountry": "KR"}},
         {"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": desc,
          "inLanguage": "ko-KR", "about": {"@id": BASE + "#biz"}, "primaryImageOfPage": BASE + img},
     ]
+    if extra:
+        graph.extend(extra)
     if crumb:
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "홈", "item": BASE},
@@ -150,6 +158,9 @@ def page(fn, key, title, desc, img, body, faq=None, crumb=None):
 <p>© 2026 DreamAdcom</p>
 </div></footer>
 <div class="bar"><a class="t" href="{TEL_LINK}">전화 {TEL}</a><a class="m" href="{SMS}">문자 문의</a></div>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">if(!wcs_add) var wcs_add = {{}};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){{wcs_do();}}</script>
+<script>/* tap-count: 네이버 애널리틱스 페이지 분석에서 nt_tap=tel|sms|kakao|sms-form 주소로 집계 */(function(){{function nt(k){{try{{if(!window.wcs||typeof wcs_do!=="function")return;var u=location.href,s=location.search;history.replaceState(history.state,"",location.pathname+(s?s+"&":"?")+"nt_tap="+k+location.hash);wcs_do();history.replaceState(history.state,"",u)}}catch(e){{}}}}document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var k=/^tel:/i.test(h)?"tel":/^sms:/i.test(h)?"sms":/kakao\\.com|kakao\\.me/i.test(h)?"kakao":"";if(k)nt(k)}},true);document.addEventListener("submit",function(e){{if(e.target.classList&&e.target.classList.contains("quick-quote"))nt("sms-form")}},true)}})();</script>
 </body>
 </html>
 """
@@ -185,6 +196,25 @@ STEPS = """<div class="steps">
 <div class="step"><h3>게시·사진 보고</h3><p>광고가 걸리면 전경·근경 사진으로 보고드립니다</p></div>
 </div>"""
 
+# 가격은 대표님이 공개를 확정한 것만 (부가세 별도): 천안 센터시티 홍보부스 10일 500만 원(12/11),
+# 진주 건설사(분양)용 홍보부스+세 매체 10일 500만 원, 진주 광고주용 세 매체 한 달 100만 원(11/28)
+def _offer(name, price, unit, desc):
+    return {"@type": "Offer", "name": name, "price": price, "priceCurrency": "KRW", "description": desc,
+            "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "KRW",
+                                   "unitText": unit, "valueAddedTaxIncluded": False},
+            "seller": {"@id": BASE + "#biz"}}
+SERVICES = [
+    {"@type": "Service", "name": "갤러리아 천안 센터시티 분양 홍보부스", "serviceType": "백화점 홍보부스 대행",
+     "url": BASE + "booth.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "충청남도 천안시",
+     "offers": _offer("천안 센터시티점 홍보부스 10일", 5000000, "10일", "부가세 별도")},
+    {"@type": "Service", "name": "갤러리아 진주점 분양 홍보부스 + 세 매체", "serviceType": "백화점 홍보부스·매체 광고 대행",
+     "url": BASE + "jinju.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "경상남도 진주시",
+     "offers": _offer("진주점 건설사(분양)용 홍보부스 + 서문 LED·에스컬레이터 LCD·엘리베이터 LCD 10일", 5000000, "10일", "부가세 별도")},
+    {"@type": "Service", "name": "갤러리아 진주점 세 매체 광고", "serviceType": "백화점 매체 광고 대행",
+     "url": BASE + "jinju.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "경상남도 진주시",
+     "offers": _offer("진주점 광고주용 서문 LED·에스컬레이터 LCD·엘리베이터 LCD 1개월", 1000000, "1개월", "부가세 별도")},
+]
+
 # ---------- 홈 ----------
 home_faq = [
     ('백화점 홍보부스는 어떻게 빌리나요?', '원하시는 지점과 날짜를 알려 주시면 비어 있는 일정을 확인해 드립니다. 진주점은 1층 또는 12층 엘리베이터홀에서 10일 단위로 운영합니다. 천안 센터시티점 부스 조건은 상담 때 안내해 드립니다. 1599-3611'),
@@ -198,11 +228,12 @@ page('index.html', 'home',
      '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 갤러리아 진주점 공식 광고 대행사이자 천안 센터시티점 광고를 집행하는 드림애드컴이 맡습니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
      'img/booth-apt.jpg', f"""
 <section class="hero"><img src="img/booth-apt.jpg" alt="백화점 엘리베이터홀 앞 아파트 분양 홍보부스">
-<div class="wrap"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
+<div class="wrap home"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
 <h1><span class="kw">갤러리아 백화점 홍보부스 · 백화점 광고 대행</span>견본주택 열기 전,<br><em>백화점에서 먼저 상담하세요</em></h1>
-<p>백화점 안에 분양 홍보부스를 차리고, 엘리베이터홀·주차장·디지털 화면에 광고를 겁니다. 드림애드컴이 자리 확인부터 디자인, 게시, 사진 보고까지 맡습니다.</p>
-<div class="btns"><a class="btn gold" href="booth.html">홍보부스 보기</a><a class="btn line" href="#branches">지점 보기</a></div>
-<p class="notice">{DISCLAIMER}</p></div></section>
+<p class="lead">백화점 안에 분양 홍보부스를 차리고, 엘리베이터홀·주차장·디지털 화면에 광고를 겁니다. 드림애드컴이 자리 확인부터 디자인, 게시, 사진 보고까지 맡습니다.</p>
+<p class="hero-price"><b>분양 홍보부스 10일 500만 원</b> <small>부가세 별도 · 천안 센터시티</small></p>
+<div class="btns btns3"><a class="btn gold" href="#contact">견적 문의</a><a class="btn gold" href="{TEL_LINK}">전화 {TEL}</a><a class="btn line" href="#cases">사례 보기</a></div>
+<p class="notice sm">{DISCLAIMER}</p></div></section>
 
 <section class="dark"><div class="wrap"><div class="head"><span class="eyebrow">NUMBERS</span><h2>숫자로 보는 백화점 광고</h2></div>
 <div class="stats">
@@ -230,7 +261,7 @@ page('index.html', 'home',
 <section id="cases"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>드림애드컴이 진행한 광고</h2><p>병원·분양·문화시설 광고주가 갤러리아 센터시티를 선택했습니다.</p></div>{CASES_TABLE}</div></section>
 
 <section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">PROCESS</span><h2>진행 순서</h2></div>{STEPS}</div></section>
-{CONTACT}""", home_faq)
+{CONTACT}""", home_faq, extra=SERVICES)
 
 # ---------- 홍보부스 ----------
 booth_faq = [
