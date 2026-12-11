@@ -87,7 +87,7 @@ footer b{color:#fff}footer a{color:#f3d9a8}
 NAV = [('index.html', '홈', 'home'), ('booth.html', '홍보부스', 'booth'), ('cheonan.html', '천안 센터시티', 'cheonan'),
        ('jinju.html', '진주점', 'jinju'), ('index.html#cases', '집행 사례', 'cases'), ('index.html#contact', '문의', 'contact')]
 
-DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점·천안 센터시티점 공식 광고 대행사입니다. '
+DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점 공식 광고 대행사이며, 천안 센터시티점 광고도 집행합니다. '
               '이 사이트는 드림애드컴이 운영하며, 한화갤러리아 홈페이지가 아닙니다.')
 
 
@@ -144,7 +144,7 @@ def page(fn, key, title, desc, img, body, faq=None, crumb=None):
 {faq_html}
 </main>
 <footer><div class="wrap">
-<p><b>주식회사 드림애드컴</b> · 갤러리아 진주점 · 천안 센터시티 공식 광고 대행사<br>대표전화 <a href="{TEL_LINK}">{TEL}</a> · 이메일 <a href="mailto:ad3611@naver.com">ad3611@naver.com</a><br>본사 충남 천안시 서북구 불당34길 3-16</p>
+<p><b>주식회사 드림애드컴</b> · 갤러리아 진주점 공식 광고 대행사 · 천안 센터시티점 광고 집행<br>대표전화 <a href="{TEL_LINK}">{TEL}</a> · 이메일 <a href="mailto:ad3611@naver.com">ad3611@naver.com</a><br>본사 충남 천안시 서북구 불당34길 3-16</p>
 <p>{DISCLAIMER} 갤러리아는 ㈜한화갤러리아의 상표입니다. 광고·부스 문의는 백화점 매장이 아닌 드림애드컴으로 해 주세요.</p>
 <p>LED 홍보차·전광판 차량은 <a href="https://jmy0567-sketch.github.io/dreamadcom/" target="_blank" rel="noopener">드림애드컴 LED 홍보차 홈페이지</a> · <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener">네이버 블로그</a></p>
 <p>© 2026 DreamAdcom</p>
@@ -194,8 +194,8 @@ home_faq = [
     ('광고비는 얼마인가요?', '와이드 컬러(조명 광고)는 1개월 150만 원, 부가세 별도입니다. 다른 매체는 지점·자리·기간에 따라 다르니 원하시는 자리와 기간을 알려 주시면 견적을 드립니다. 1599-3611'),
 ]
 page('index.html', 'home',
-     '드림애드컴 | 갤러리아 진주점 · 천안 센터시티 공식 광고 대행사',
-     '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 갤러리아 진주점·천안 센터시티점 공식 광고 대행사 드림애드컴이 맡습니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
+     '드림애드컴 | 갤러리아 진주점 공식 광고 대행사 · 천안 센터시티점 광고 집행',
+     '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 갤러리아 진주점 공식 광고 대행사이자 천안 센터시티점 광고를 집행하는 드림애드컴이 맡습니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
      'img/booth-apt.jpg', f"""
 <section class="hero"><img src="img/booth-apt.jpg" alt="백화점 엘리베이터홀 앞 아파트 분양 홍보부스">
 <div class="wrap"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
