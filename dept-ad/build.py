@@ -83,6 +83,7 @@ footer b{color:#fff}footer a{color:#f3d9a8}
 .crumb{font-size:13px;color:#d8cdb8;margin-bottom:6px}.crumb a{color:#d8cdb8}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 .hero-price{margin:0 0 16px;font-size:clamp(17px,4.6vw,22px);font-weight:800;line-height:1.45}.hero-price b{background:#f3d9a8;color:#14213d;padding:2px 8px;border-radius:6px}.hero-price small{font-size:.75em;font-weight:600;color:#e9e6df;white-space:nowrap}
+.hero-price .p2{font-size:.82em;color:#f3d9a8}.hero-price .p2 small{font-size:.9em}
 .btns3{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;max-width:520px}.btns3 .btn{padding:13px 4px;font-size:15px;white-space:nowrap}
 .hero .notice.sm{font-size:11.5px;line-height:1.5;margin-top:16px;color:#bdb6a8}
 @media(max-width:560px){.hero .wrap.home{padding:34px 18px 30px}.hero .wrap.home p.lead{font-size:15px;margin-bottom:14px}}
@@ -197,7 +198,7 @@ STEPS = """<div class="steps">
 </div>"""
 
 # 가격은 대표님이 공개를 확정한 것만 (부가세 별도): 천안 센터시티 홍보부스 10일 500만 원(12/11),
-# 진주 건설사(분양)용 홍보부스+세 매체 10일 500만 원, 진주 광고주용 세 매체 한 달 100만 원(11/28)
+# 천안 센터시티 와이드 컬러 1개월 150만 원(12/12), 진주 건설사(분양)용 홍보부스+세 매체 10일 500만 원, 진주 광고주용 세 매체 한 달 100만 원(11/28)
 def _offer(name, price, unit, desc):
     return {"@type": "Offer", "name": name, "price": price, "priceCurrency": "KRW", "description": desc,
             "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "KRW",
@@ -207,6 +208,9 @@ SERVICES = [
     {"@type": "Service", "name": "갤러리아 천안 센터시티 분양 홍보부스", "serviceType": "백화점 홍보부스 대행",
      "url": BASE + "booth.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "충청남도 천안시",
      "offers": _offer("천안 센터시티점 홍보부스 10일", 5000000, "10일", "부가세 별도")},
+    {"@type": "Service", "name": "갤러리아 천안 센터시티 와이드 컬러 광고", "serviceType": "백화점 매체 광고 대행",
+     "url": BASE + "cheonan.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "충청남도 천안시",
+     "offers": _offer("천안 센터시티점 와이드 컬러(조명 광고) 1개월", 1500000, "1개월", "부가세 별도")},
     {"@type": "Service", "name": "갤러리아 진주점 분양 홍보부스 + 세 매체", "serviceType": "백화점 홍보부스·매체 광고 대행",
      "url": BASE + "jinju.html", "provider": {"@id": BASE + "#biz"}, "areaServed": "경상남도 진주시",
      "offers": _offer("진주점 건설사(분양)용 홍보부스 + 서문 LED·에스컬레이터 LCD·엘리베이터 LCD 10일", 5000000, "10일", "부가세 별도")},
@@ -221,7 +225,7 @@ home_faq = [
     ('어느 지점에서 광고할 수 있나요?', '지금은 갤러리아 천안 센터시티점과 진주점 광고를 진행합니다. 대전 타임월드점은 준비 중입니다.'),
     ('디자인도 해 주나요?', '네. 매체 크기에 맞춰 디자인부터 게시, 사진 보고까지 진행합니다.'),
     ('영상 광고도 되나요?', '매체마다 다릅니다. 진주점 LCD 화면은 이미지 광고만 됩니다. 상담 때 정확히 안내해 드립니다.'),
-    ('광고비는 얼마인가요?', '와이드 컬러(조명 광고)는 1개월 150만 원, 부가세 별도입니다. 다른 매체는 지점·자리·기간에 따라 다르니 원하시는 자리와 기간을 알려 주시면 견적을 드립니다. 1599-3611'),
+    ('광고비는 얼마인가요?', '천안 센터시티점 와이드 컬러(조명 광고)는 1개월 150만 원, 부가세 별도입니다. 다른 매체는 지점·자리·기간에 따라 다르니 원하시는 자리와 기간을 알려 주시면 견적을 드립니다. 1599-3611'),
 ]
 page('index.html', 'home',
      '드림애드컴 | 갤러리아 진주점 공식 광고 대행사 · 천안 센터시티점 광고 집행',
@@ -231,7 +235,7 @@ page('index.html', 'home',
 <div class="wrap home"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
 <h1><span class="kw">갤러리아 백화점 홍보부스 · 백화점 광고 대행</span>견본주택 열기 전,<br><em>백화점에서 먼저 상담하세요</em></h1>
 <p class="lead">백화점 안에 분양 홍보부스를 차리고, 엘리베이터홀·주차장·디지털 화면에 광고를 겁니다. 드림애드컴이 자리 확인부터 디자인, 게시, 사진 보고까지 맡습니다.</p>
-<p class="hero-price"><b>분양 홍보부스 10일 500만 원</b> <small>부가세 별도 · 천안 센터시티</small></p>
+<p class="hero-price"><b>분양 홍보부스 10일 500만 원</b> <small>천안 센터시티 · 부가세 별도</small><br><span class="p2">와이드 컬러 1개월 150만 원 <small>천안 센터시티 · 부가세 별도</small></span></p>
 <div class="btns btns3"><a class="btn gold" href="#contact">견적 문의</a><a class="btn gold" href="{TEL_LINK}">전화 {TEL}</a><a class="btn line" href="#cases">사례 보기</a></div>
 <p class="notice sm">{DISCLAIMER}</p></div></section>
 
@@ -311,6 +315,7 @@ page('booth.html', 'booth',
 
 # ---------- 천안 ----------
 cheonan_faq = [
+    ('천안 센터시티점 광고비는 얼마인가요?', '와이드 컬러(조명 광고)는 1개월 150만 원, 분양 홍보부스는 열흘(10일) 500만 원입니다. 모두 부가세 별도입니다. 다른 자리는 위치·기간에 따라 견적을 드립니다. 1599-3611'),
     ('천안 센터시티점에는 어떤 광고 자리가 있나요?', '주차장 입구·출구(3,000×2,000mm), 엘리베이터홀 벽면(3,000×2,000 / 1,500×2,000mm), 엘리베이터홀 디지털 포스터 18기(570×1,000mm), 홍보부스가 있습니다.'),
     ('어떤 업종이 많이 하나요?', '안과·한방병원·외과 같은 병원과 아파트 분양, 문화시설 광고를 진행했습니다.'),
     ('광고가 걸린 걸 어떻게 확인하나요?', '게시 후 전경·근경 사진으로 집행 보고서를 드립니다.'),
@@ -323,6 +328,7 @@ page('cheonan.html', 'cheonan',
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 천안 센터시티</div><span class="eyebrow">CHEONAN CENTERCITY</span>
 <h1><span class="kw">갤러리아 센터시티 광고 · 천안 백화점 광고</span>주차장부터 엘리베이터홀까지,<br><em>손님 동선마다 광고</em></h1>
 <p>천안 불당동 생활권 한가운데 백화점입니다. 차로 들어오는 순간부터 엘리베이터를 기다리는 시간까지 광고가 보입니다.</p>
+<p class="hero-price"><b>와이드 컬러 1개월 150만 원</b> <small>부가세 별도</small><br><span class="p2">분양 홍보부스 10일 500만 원 <small>부가세 별도</small></span></p>
 <div class="btns"><a class="btn gold" href="{TEL_LINK}">센터시티 광고 문의 {TEL}</a></div></div></section>
 
 <section class="dark"><div class="wrap"><div class="head"><span class="eyebrow">NUMBERS</span><h2>센터시티 숫자</h2></div>
@@ -342,7 +348,7 @@ page('cheonan.html', 'cheonan',
 </div><p class="note">사진은 매체 종류를 보여 주는 예시입니다.</p></div></section>
 
 <section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>센터시티 집행 사례</h2></div>{CASES_TABLE}</div></section>
-{CONTACT}""", cheonan_faq, '천안 센터시티')
+{CONTACT}""", cheonan_faq, '천안 센터시티', extra=SERVICES[:2])
 
 # ---------- 진주 ----------
 jinju_faq = [
