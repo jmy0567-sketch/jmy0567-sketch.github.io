@@ -3,6 +3,13 @@
 # 사실만 넣는다. 확인 안 된 값(가격, 센터시티 부스 조건, 대전 매체)은 넣지 않는다.
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+def IMG(f, alt, lazy=True, extra=''):
+    # 실제 사진만. 가로·세로 크기를 넣어 화면이 덜컹거리지 않게 한다.
+    from PIL import Image
+    w, h = Image.open(os.path.join(HERE, 'img', f)).size
+    return f'<img src="img/{f}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if lazy else ' fetchpriority="high"') + extra + '>'
+
 BASE = 'https://jmy0567-sketch.github.io/dept-ad/'
 TEL, TEL_LINK = '1599-3611', 'tel:15993611'
 SMS = 'sms:15993611?&body=' + '%5B%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D%0A%EC%A7%80%EC%A0%90%3A%20%0A%EA%B4%80%EC%8B%AC%20%EB%A7%A4%EC%B2%B4%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20'
@@ -12,7 +19,7 @@ CSS = r"""
 :root{--ink:#14213d;--ink2:#2a3555;--cream:#f7f3ec;--paper:#fffdf9;--gold:#b8925a;--gold2:#8a6a3c;--line:#e6dfd2;--muted:#6b6f7b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;padding-bottom:72px}
-img{max-width:100%;display:block}a{color:inherit}
+img{max-width:100%;height:auto;display:block}a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:14px;height:60px}
@@ -49,7 +56,8 @@ section.dark .head p{color:#c9c6bf}
 .checks li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(-45deg)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.card img{border-radius:0;aspect-ratio:16/10}
+.card img{border-radius:0;aspect-ratio:16/10;width:100%;object-fit:cover}
+.soon-card{align-self:start;border-style:dashed}
 .card .ph{aspect-ratio:16/10;background:linear-gradient(135deg,var(--ink),var(--ink2));color:#f3d9a8;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:-.02em;text-align:center;padding:12px}
 .card .in{padding:18px}.card h3{margin:0 0 6px;font-size:20px}.card p{margin:0;color:var(--muted);font-size:15px}
 .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--cream);color:var(--gold2);border-radius:999px;padding:3px 10px;margin-bottom:8px}
@@ -85,6 +93,13 @@ footer b{color:#fff}footer a{color:#f3d9a8}
 .hero-price{margin:0 0 16px;font-size:clamp(17px,4.6vw,22px);font-weight:800;line-height:1.45}.hero-price b{background:#f3d9a8;color:#14213d;padding:2px 8px;border-radius:6px}.hero-price small{font-size:.75em;font-weight:600;color:#e9e6df;white-space:nowrap}
 .hero-price .p2{font-size:.82em;color:#f3d9a8}.hero-price .p2 small{font-size:.9em}
 .btns3{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;max-width:520px}.btns3 .btn{padding:13px 4px;font-size:15px;white-space:nowrap}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.shots figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--ink)}
+.shots img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;color:#fff;font-size:13px;line-height:1.35;background:linear-gradient(transparent,rgba(10,15,30,.82))}
+.shots figcaption b{display:block;font-size:15px;color:#f3d9a8}
+@media(max-width:820px){.shots{grid-template-columns:1fr 1fr;gap:8px}.shots figcaption{font-size:12px}.shots figcaption b{font-size:14px}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo img{aspect-ratio:3/4;object-fit:cover;border-radius:14px;width:100%}
 .hero .notice.sm{font-size:11.5px;line-height:1.5;margin-top:16px;color:#bdb6a8}
 @media(max-width:560px){.hero .wrap.home{padding:34px 18px 30px}.hero .wrap.home p.lead{font-size:15px;margin-bottom:14px}}
 """
@@ -186,6 +201,19 @@ CASES = [
     ('한화포레나 천안아산역', '아파트 분양', '천안 센터시티', '8층 분양 홍보부스 (<a href="https://blog.naver.com/dreamadcom_/224502756796" target="_blank" rel="noopener">현장 글</a>)', '부스'),
     ('신불당아트센터', '문화시설', '천안 센터시티', '1층·지하 1층 북편 엘리베이터홀 벽면 / 엘리베이터홀 디지털 포스터', '1,500 × 2,000 / 570 × 1,000'),
 ]
+CASE_SHOTS = [
+    ('cc-evhall-1f-apt.jpg', '갤러리아 센터시티 1층 엘리베이터홀 벽면에 걸린 더샵 천안라크원 분양 광고', '더샵 천안라크원', '1층 엘리베이터홀 벽면'),
+    ('cc-parking-exit-eye.jpg', '갤러리아 센터시티 주차장 출구 벽면의 김이태안과 조명 광고', '김이태안과', '주차장 출구'),
+    ('cc-parking-in-hanbang.jpg', '갤러리아 센터시티 주차장 입구 벽면의 천안자생한방병원 광고', '천안자생한방병원', '주차장 입구'),
+    ('cc-parking-b2-eye.jpg', '갤러리아 센터시티 지하 2층 주차장 입구의 삼성미라클안과의원 광고', '삼성미라클안과의원', '지하 2층 주차장 입구'),
+    ('cc-evhall-b1-clinic.jpg', '갤러리아 센터시티 지하 1층 엘리베이터홀 벽면의 삼성유바디외과 광고', '삼성유바디외과', '지하 1층 엘리베이터홀 벽면'),
+    ('cc-booth-forena.jpg', '갤러리아 센터시티 8층에 차린 한화포레나 천안아산역 분양 홍보부스', '한화포레나 천안아산역', '8층 분양 홍보부스'),
+    ('cc-evhall-b1-art.jpg', '갤러리아 센터시티 지하 1층 엘리베이터홀 벽면의 신불당아트센터 광고', '신불당아트센터', '지하 1층 엘리베이터홀 벽면'),
+    ('cc-digital-poster.jpg', '갤러리아 센터시티 엘리베이터홀 디지털 포스터에 나온 M갤러리 초대전 광고', '신불당아트센터', '엘리베이터홀 디지털 포스터'),
+]
+CASE_GALLERY = ('<div class="shots">' + ''.join(
+    f'<figure>{IMG(f, alt)}<figcaption><b>{n}</b>{w}</figcaption></figure>' for f, alt, n, w in CASE_SHOTS)
+    + '</div><p class="note">모두 드림애드컴이 갤러리아 천안 센터시티점에 실제로 건 광고의 집행 사진입니다.</p>')
 CASES_TABLE = ('<div class="tbl"><table><thead><tr><th>광고주</th><th>업종</th><th>지점</th><th>자리</th><th>크기 (mm)</th></tr></thead><tbody>'
                + ''.join(f'<tr><th>{a}</th><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a, b, c, d, e in CASES)
                + '</tbody></table></div><p class="note">광고가 걸리면 전경·근경 사진으로 집행 보고서를 드립니다.</p>')
@@ -231,7 +259,7 @@ page('index.html', 'home',
      '드림애드컴 | 갤러리아 진주점 공식 광고 대행사 · 천안 센터시티점 광고 집행',
      '분양 홍보부스부터 엘리베이터홀·주차장·디지털 포스터 광고까지. 갤러리아 진주점 공식 광고 대행사이자 천안 센터시티점 광고를 집행하는 드림애드컴이 맡습니다. 실제 집행 사례, 매체 크기, 진행 순서. 1599-3611',
      'img/booth-apt.jpg', f"""
-<section class="hero"><img src="img/booth-apt.jpg" alt="백화점 엘리베이터홀 앞 아파트 분양 홍보부스">
+<section class="hero">{IMG("cc-booth-forena.jpg", "갤러리아 센터시티 8층에 차린 아파트 분양 홍보부스", lazy=False)}
 <div class="wrap home"><span class="eyebrow">천안 센터시티 · 진주 · 대전 준비 중</span>
 <h1><span class="kw">갤러리아 백화점 홍보부스 · 백화점 광고 대행</span>견본주택 열기 전,<br><em>백화점에서 먼저 상담하세요</em></h1>
 <p class="lead">백화점 안에 분양 홍보부스를 차리고, 엘리베이터홀·주차장·디지털 화면에 광고를 겁니다. 드림애드컴이 자리 확인부터 디자인, 게시, 사진 보고까지 맡습니다.</p>
@@ -247,7 +275,7 @@ page('index.html', 'home',
 </div><p class="src">출처: 갤러리아 센터시티·진주점 광고 매체 자료. 날짜·요일에 따라 달라질 수 있습니다.</p></div></section>
 
 <section><div class="wrap split">
-<img src="img/booth-apt.jpg" alt="백화점 매장 안 분양 홍보부스와 상담 테이블" loading="lazy">
+{IMG("cc-booth-forena-front.jpg", "백화점 매장 안 분양 홍보부스와 상담 테이블, 단지 조감도 화면")}
 <div><span class="eyebrow">PROMOTION BOOTH</span><div class="head" style="margin-bottom:0"><h2>요즘 분양 광고는<br>백화점 홍보부스입니다</h2></div>
 <ul class="checks">
 <li>현수막·전단은 지나치지만, 부스는 <b>손님과 마주 앉아 상담</b>합니다</li>
@@ -257,12 +285,12 @@ page('index.html', 'home',
 
 <section class="cream" id="branches"><div class="wrap"><div class="head"><span class="eyebrow">BRANCHES</span><h2>지점별 광고 안내</h2></div>
 <div class="cards">
-<a class="card" href="cheonan.html"><div class="ph">천안 센터시티점</div><div class="in"><span class="tag">진행 중</span><h3>천안 센터시티</h3><p>주차장 입·출구, 엘리베이터홀 벽면, 디지털 포스터 18기, 홍보부스</p></div></a>
-<a class="card" href="jinju.html"><img src="img/jinju-building.jpg" alt="갤러리아 진주점 건물" loading="lazy"><div class="in"><span class="tag">진행 중</span><h3>진주점</h3><p>서문 LED, 에스컬레이터 LCD 10기, 엘리베이터 LCD 4기, 고객 문자, 홍보부스</p></div></a>
-<div class="card"><div class="ph">대전 타임월드점</div><div class="in"><span class="tag soon">준비 중</span><h3>대전 타임월드</h3><p>매체·부스 안내를 준비하고 있습니다. 미리 문의 주시면 먼저 안내해 드립니다.</p></div></div>
+<a class="card" href="cheonan.html">{IMG("cc-evhall-1f-apt.jpg", "갤러리아 센터시티 엘리베이터홀 벽면에 걸린 분양 광고")}<div class="in"><span class="tag">진행 중</span><h3>천안 센터시티</h3><p>주차장 입·출구, 엘리베이터홀 벽면, 디지털 포스터 18기, 홍보부스</p></div></a>
+<a class="card" href="jinju.html">{IMG("jinju-building.jpg", "갤러리아 진주점 건물")}<div class="in"><span class="tag">진행 중</span><h3>진주점</h3><p>서문 LED, 에스컬레이터 LCD 10기, 엘리베이터 LCD 4기, 고객 문자, 홍보부스</p></div></a>
+<div class="card soon-card"><div class="in"><span class="tag soon">준비 중</span><h3>대전 타임월드</h3><p>매체·부스 안내를 준비하고 있습니다. 미리 문의 주시면 먼저 안내해 드립니다.</p></div></div>
 </div></div></section>
 
-<section id="cases"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>드림애드컴이 진행한 광고</h2><p>병원·분양·문화시설 광고주가 갤러리아 센터시티를 선택했습니다.</p></div>{CASES_TABLE}</div></section>
+<section id="cases"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>드림애드컴이 진행한 광고</h2><p>병원·분양·문화시설 광고주가 갤러리아 센터시티를 선택했습니다.</p></div>{CASE_GALLERY}{CASES_TABLE}</div></section>
 
 <section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">PROCESS</span><h2>진행 순서</h2></div>{STEPS}</div></section>
 {CONTACT}""", home_faq, extra=SERVICES)
@@ -281,13 +309,13 @@ page('booth.html', 'booth',
      '백화점 홍보부스 · 분양 홍보부스 대행 | 갤러리아 천안 센터시티·진주 · 드림애드컴',
      '견본주택 열기 전, 백화점에서 먼저 상담하세요. 갤러리아 진주점 1층·12층 엘리베이터홀 10일 단위 홍보부스, 천안 센터시티 홍보부스 상담. 엘리베이터홀·주차장 광고와 함께. 1599-3611',
      'img/booth-apt.jpg', f"""
-<section class="hero"><img src="img/booth-apt.jpg" alt="백화점 분양 홍보부스">
+<section class="hero">{IMG("cc-booth-forena-2.jpg", "백화점 매장 안에 차린 분양 홍보부스", lazy=False)}
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 홍보부스</div><span class="eyebrow">PROMOTION BOOTH</span>
 <h1><span class="kw">백화점 홍보부스 · 분양 홍보부스</span>손님이 오는 곳에<br><em>상담 테이블을 놓습니다</em></h1>
 <p>아파트 분양 홍보에서 요즘 가장 많이 찾는 방법입니다. 백화점 엘리베이터홀 앞에서 지역 손님과 직접 상담합니다.</p>
 <div class="btns"><a class="btn gold" href="{TEL_LINK}">부스 일정 문의 {TEL}</a></div></div></section>
 
-<section><div class="wrap split"><img src="img/booth-apt.jpg" alt="분양 홍보부스 상담 테이블과 안내 배너" loading="lazy">
+<section><div class="wrap split"><div class="duo">{IMG("cc-booth-forena-front.jpg", "분양 홍보부스의 상담 테이블과 단지 조감도 화면")}{IMG("booth-apt.jpg", "엘리베이터홀 앞 분양 홍보부스와 안내 배너")}</div>
 <div><div class="head" style="margin-bottom:0"><span class="eyebrow">WHY</span><h2>왜 백화점 부스일까요</h2></div>
 <ul class="checks">
 <li>견본주택 오픈 전부터 <b>관심 고객 상담</b>을 받을 수 있습니다</li>
@@ -324,7 +352,7 @@ page('cheonan.html', 'cheonan',
      '갤러리아 센터시티 광고 · 천안 백화점 홍보부스 | 드림애드컴',
      '천안 불당동 갤러리아 센터시티 광고: 주차장 출입구 하루 3.3만 명, 엘리베이터홀 디지털 포스터 18기, 주차장·엘리베이터홀 벽면, 분양 홍보부스. 더샵 천안라크원·김이태안과 등 집행 사례. 1599-3611',
      'img/booth-apt.jpg', f"""
-<section class="hero"><img src="img/wall-lcd.jpg" alt="백화점 벽면 디지털 포스터">
+<section class="hero">{IMG("cc-booth-forena.jpg", "갤러리아 센터시티 8층 매장 통로에 차린 분양 홍보부스", lazy=False)}
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 천안 센터시티</div><span class="eyebrow">CHEONAN CENTERCITY</span>
 <h1><span class="kw">갤러리아 센터시티 광고 · 천안 백화점 광고</span>주차장부터 엘리베이터홀까지,<br><em>손님 동선마다 광고</em></h1>
 <p>천안 불당동 생활권 한가운데 백화점입니다. 차로 들어오는 순간부터 엘리베이터를 기다리는 시간까지 광고가 보입니다.</p>
@@ -341,13 +369,13 @@ page('cheonan.html', 'cheonan',
 
 <section><div class="wrap"><div class="head"><span class="eyebrow">MEDIA</span><h2>광고 자리</h2></div>
 <div class="media">
-<div class="mcard"><h3>주차장 입구·출구</h3><dl><dt>크기</dt><dd>3,000 × 2,000mm</dd><dt>위치</dt><dd>주차장 입구·출구, 지하 2층 주차장 입구</dd><dt>특징</dt><dd>차로 오는 손님 정면</dd></dl></div>
-<div class="mcard"><h3>엘리베이터홀 벽면</h3><dl><dt>크기</dt><dd>3,000 × 2,000 / 1,500 × 2,000mm</dd><dt>위치</dt><dd>1층·지하 1층 엘리베이터홀</dd><dt>특징</dt><dd>기다리는 동안 눈앞에</dd></dl></div>
-<div class="mcard"><img src="img/wall-lcd.jpg" alt="벽면 디지털 포스터 예시" loading="lazy"><h3>디지털 포스터</h3><dl><dt>크기</dt><dd>570 × 1,000mm</dd><dt>수량</dt><dd>18기</dd><dt>위치</dt><dd>엘리베이터홀</dd></dl></div>
-<div class="mcard"><img src="img/booth-apt.jpg" alt="홍보부스 예시" loading="lazy"><h3>홍보부스</h3><dl><dt>용도</dt><dd>분양·병원 상담</dd><dt>위치·기간</dt><dd>상담 때 안내</dd></dl></div>
-</div><p class="note">사진은 매체 종류를 보여 주는 예시입니다.</p></div></section>
+<div class="mcard">{IMG("cc-parking-exit-eye.jpg", "센터시티 주차장 출구 벽면 조명 광고")}<h3>주차장 입구·출구</h3><dl><dt>크기</dt><dd>3,000 × 2,000mm</dd><dt>위치</dt><dd>주차장 입구·출구, 지하 2층 주차장 입구</dd><dt>특징</dt><dd>차로 오는 손님 정면</dd></dl></div>
+<div class="mcard">{IMG("cc-evhall-1f-apt.jpg", "센터시티 1층 엘리베이터홀 벽면 조명 광고")}<h3>엘리베이터홀 벽면</h3><dl><dt>크기</dt><dd>3,000 × 2,000 / 1,500 × 2,000mm</dd><dt>위치</dt><dd>1층·지하 1층 엘리베이터홀</dd><dt>특징</dt><dd>기다리는 동안 눈앞에</dd></dl></div>
+<div class="mcard">{IMG("cc-digital-poster.jpg", "센터시티 엘리베이터홀 디지털 포스터")}<h3>디지털 포스터</h3><dl><dt>크기</dt><dd>570 × 1,000mm</dd><dt>수량</dt><dd>18기</dd><dt>위치</dt><dd>엘리베이터홀</dd></dl></div>
+<div class="mcard">{IMG("cc-booth-forena-front.jpg", "센터시티 8층 분양 홍보부스 정면")}<h3>홍보부스</h3><dl><dt>용도</dt><dd>분양·병원 상담</dd><dt>위치·기간</dt><dd>상담 때 안내</dd></dl></div>
+</div><p class="note">사진은 드림애드컴이 센터시티에 실제로 건 광고입니다.</p></div></section>
 
-<section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>센터시티 집행 사례</h2></div>{CASES_TABLE}</div></section>
+<section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">CASES</span><h2>센터시티 집행 사례</h2><p>광고가 걸린 실제 모습입니다.</p></div>{CASE_GALLERY}{CASES_TABLE}</div></section>
 {CONTACT}""", cheonan_faq, '천안 센터시티', extra=SERVICES[:2])
 
 # ---------- 진주 ----------
@@ -360,7 +388,7 @@ page('jinju.html', 'jinju',
      '갤러리아 진주점 광고 · 진주 백화점 홍보부스 | 드림애드컴',
      '갤러리아 진주점 광고: 1층·12층 엘리베이터홀 홍보부스(10일 단위), 서문 출입구 LED 1,500×2,400, 에스컬레이터 LCD 10기, 엘리베이터 LCD 4기, 정기 고객 문자 약 5만 명. 1599-3611',
      'img/jinju-building.jpg', f"""
-<section class="hero"><img src="img/jinju-building.jpg" alt="갤러리아 진주점 건물">
+<section class="hero">{IMG("jinju-building.jpg", "갤러리아 진주점 건물", lazy=False)}
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 진주점</div><span class="eyebrow">JINJU</span>
 <h1><span class="kw">갤러리아 진주점 광고 · 진주 백화점 홍보부스</span>정문 LED부터 고객 문자까지,<br><em>한 번에</em></h1>
 <p>서부 경남의 백화점. 출입구 LED, 에스컬레이터·엘리베이터 화면, 정기 고객 문자, 홍보부스를 함께 진행할 수 있습니다.</p>
@@ -368,12 +396,12 @@ page('jinju.html', 'jinju',
 
 <section><div class="wrap"><div class="head"><span class="eyebrow">MEDIA</span><h2>광고 자리</h2></div>
 <div class="media">
-<div class="mcard"><img src="img/booth-apt.jpg" alt="엘리베이터홀 홍보부스" loading="lazy"><h3>홍보부스</h3><dl><dt>위치</dt><dd>1층 또는 12층 엘리베이터홀</dd><dt>기간</dt><dd>10일 단위</dd></dl></div>
-<div class="mcard"><img src="img/jinju-west-led.jpg" alt="진주점 서문 출입구 LED" loading="lazy"><h3>서문 출입구 LED</h3><dl><dt>크기</dt><dd>1,500 × 2,400mm · 1기</dd><dt>기간</dt><dd>1개월 기준</dd><dt>송출</dt><dd>1구좌 10초</dd></dl></div>
-<div class="mcard"><img src="img/wall-lcd.jpg" alt="에스컬레이터 LCD 포스터" loading="lazy"><h3>에스컬레이터 LCD</h3><dl><dt>크기</dt><dd>900 × 500mm</dd><dt>수량</dt><dd>10기 · 모두 같은 광고</dd><dt>기간</dt><dd>1개월 기준 · 이미지</dd></dl></div>
-<div class="mcard"><img src="img/ev-lcd.jpg" alt="엘리베이터 안 LCD" loading="lazy"><h3>엘리베이터 LCD</h3><dl><dt>크기</dt><dd>300 × 540mm</dd><dt>수량</dt><dd>4기 (1~4호기)</dd><dt>기간</dt><dd>1개월 기준 · 이미지</dd></dl></div>
-<div class="mcard"><img src="img/lms-phone.jpg" alt="휴대폰으로 받는 백화점 문자" loading="lazy"><h3>고객 문자 (LMS)</h3><dl><dt>대상</dt><dd>정기 고객 약 5만 명</dd><dt>발송</dt><dd>매주 금요일 백화점 문자 하단</dd></dl></div>
-</div><p class="note">출처: 갤러리아 진주점 광고 제안서. 사진은 매체 예시입니다.</p></div></section>
+<div class="mcard">{IMG("cc-booth-forena-front.jpg", "드림애드컴이 백화점에 차린 분양 홍보부스")}<h3>홍보부스</h3><dl><dt>위치</dt><dd>1층 또는 12층 엘리베이터홀</dd><dt>기간</dt><dd>10일 단위</dd></dl></div>
+<div class="mcard">{IMG("jinju-west-led.jpg", "진주점 서문 출입구 LED")}<h3>서문 출입구 LED</h3><dl><dt>크기</dt><dd>1,500 × 2,400mm · 1기</dd><dt>기간</dt><dd>1개월 기준</dd><dt>송출</dt><dd>1구좌 10초</dd></dl></div>
+<div class="mcard">{IMG("wall-lcd.jpg", "에스컬레이터 LCD 포스터")}<h3>에스컬레이터 LCD</h3><dl><dt>크기</dt><dd>900 × 500mm</dd><dt>수량</dt><dd>10기 · 모두 같은 광고</dd><dt>기간</dt><dd>1개월 기준 · 이미지</dd></dl></div>
+<div class="mcard">{IMG("ev-lcd.jpg", "엘리베이터 안 LCD")}<h3>엘리베이터 LCD</h3><dl><dt>크기</dt><dd>300 × 540mm</dd><dt>수량</dt><dd>4기 (1~4호기)</dd><dt>기간</dt><dd>1개월 기준 · 이미지</dd></dl></div>
+<div class="mcard">{IMG("lms-phone.jpg", "휴대폰으로 받는 백화점 문자")}<h3>고객 문자 (LMS)</h3><dl><dt>대상</dt><dd>정기 고객 약 5만 명</dd><dt>발송</dt><dd>매주 금요일 백화점 문자 하단</dd></dl></div>
+</div><p class="note">출처: 갤러리아 진주점 광고 제안서. LED·LCD 사진은 진주점 제안서 사진, 홍보부스 사진은 드림애드컴이 천안 센터시티점에 차린 부스, 문자 사진은 예시입니다.</p></div></section>
 
 <section class="cream"><div class="wrap"><div class="head"><span class="eyebrow">FOR</span><h2>진주점이 잘 맞는 광고주</h2></div>
 <div class="cards">
