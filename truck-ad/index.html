@@ -145,6 +145,14 @@
     },
     {
      "@type": "Question",
+     "name": "부산·대구·대전·인천·광주에서도 택배차 광고가 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네, 택배차 광고는 전국 어디서나 상담합니다. 지역마다 섭외할 수 있는 택배차 대수가 달라서, 광고할 동네를 알려 주시면 먼저 확인해 드립니다. 비용은 어느 지역이든 차량 1대 월 15만 원(부가세·래핑 제작비 별도), 5대부터입니다."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "디자인도 해 주나요?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -244,6 +252,17 @@
         </table>
       </div>
       <p style="color:#cfd4dd;max-width:760px">예) 5대 × 1개월 광고비 = <b style="color:#d7ff3c">75만 원</b> (부가세·래핑 제작비 별도).<br>예) 5대 × 3개월 = <b style="color:#d7ff3c">225만 원</b> (부가세·래핑 제작비 별도) — 15만 원 × 5대 × 3개월.<br> 원하시는 지역과 대수를 알려 주시면 가능한 차량을 확인해 정확한 견적을 드립니다.</p>
+      <div class="truck-calc reveal" id="calc" style="margin-top:18px;padding:18px;border:1px solid #3a4150;border-radius:14px;max-width:760px">
+        <h3 style="margin:0 0 10px;font-size:1.1rem">광고비 바로 계산</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+          <label style="color:#cfd4dd">대수 <select id="tc-n" style="font-size:1rem;padding:6px 8px"></select></label>
+          <label style="color:#cfd4dd">기간 <select id="tc-m" style="font-size:1rem;padding:6px 8px"></select></label>
+        </div>
+        <p id="tc-out" style="margin:12px 0 4px;color:#fff;font-size:1.05rem" aria-live="polite"></p>
+        <p style="margin:0 0 12px;color:#9aa3b2;font-size:.9rem">광고비 = 15만 원 × 대수 × 개월. 래핑 제작비는 대수와 디자인에 따라 따로 안내합니다.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn btn-call" href="tel:15993611">전화 1599-3611</a><a class="btn" id="tc-go" href="#contact">이 조건으로 견적 요청</a></div>
+      </div>
+      <script>(function(){var n=document.getElementById("tc-n"),m=document.getElementById("tc-m"),o=document.getElementById("tc-out"),g=document.getElementById("tc-go");if(!n)return;var i;for(i=5;i<=30;i++){n.add(new Option(i+"대",i))}for(i=1;i<=12;i++){m.add(new Option(i+"개월",i))}m.value=3;function w(x){return x%10000===0?(x/10000).toLocaleString("ko-KR")+"만 원":x.toLocaleString("ko-KR")+"원"}function u(){var a=150000*n.value*m.value;o.innerHTML="광고비 <b style=\"color:#d7ff3c\">"+w(a)+"</b> (부가세 별도) · 부가세 포함 "+w(Math.round(a*1.1))}n.onchange=m.onchange=u;u();g.addEventListener("click",function(){var f=document.querySelector(".quick-quote [name=date]");if(f)f.value=n.value+"대, "+m.value+"개월"})})();</script>
     </div>
   </section>
 
@@ -338,6 +357,7 @@
         <details><summary>광고는 차의 어디에 붙나요?</summary><div class="a"><p>탑차의 양쪽 옆면과 뒷면, 총 3면입니다. 차량마다 크기가 조금씩 달라서 섭외한 차에 맞춰 디자인합니다.</p></div></details>
         <details><summary>우리 동네만 골라서 할 수 있나요?</summary><div class="a"><p>네. 광고하고 싶은 지역을 알려 주시면 그 지역을 다니는 택배차를 찾아 섭외합니다. 지역마다 가능한 대수가 달라 먼저 확인해 드립니다.</p></div></details>
         <details><summary>천안 말고 다른 지역도 되나요?</summary><div class="a"><p>전국 어디서나 상담할 수 있습니다. 지역을 말씀해 주시면 가능 여부를 바로 확인해 드립니다.</p></div></details>
+        <details><summary>부산·대구·대전·인천·광주에서도 택배차 광고가 되나요?</summary><div class="a"><p>네, 택배차 광고는 전국 어디서나 상담합니다. 지역마다 섭외할 수 있는 택배차 대수가 달라서, 광고할 동네를 알려 주시면 먼저 확인해 드립니다. 비용은 어느 지역이든 차량 1대 월 15만 원(부가세·래핑 제작비 별도), 5대부터입니다.</p></div></details>
         <details><summary>디자인도 해 주나요?</summary><div class="a"><p>네. 차량 크기에 맞춰 디자인하고 제작·부착까지 진행합니다. 이미 만든 디자인이 있으면 크기에 맞게 조정해 드립니다.</p></div></details>
         <details><summary>버스 광고와 비교하면 어떤가요?</summary><div class="a"><p>시내버스 광고(1대 월 30만 원)의 절반 비용으로, 버스가 가지 않는 아파트 단지와 골목까지 들어갑니다.</p></div></details>
         <details><summary>택배차 광고료와 래핑 제작비는 어떻게 다른가요?</summary><div class="a"><p>광고료는 광고를 붙인 택배차가 운행하는 값으로 차량 1대당 월 15만 원(부가세 별도)이고, 최소 5대부터입니다. 래핑 제작비는 차량 크기에 맞춰 광고 필름을 디자인·출력·부착하는 값으로 광고료와 따로 듭니다. 제작비는 대수와 디자인에 따라 상담 때 안내해 드립니다. 1599-3611</p></div></details>
