@@ -13,7 +13,8 @@ def IMG(f, alt, lazy=True, extra=''):
 BASE = 'https://jmy0567-sketch.github.io/dept-ad/'
 TEL, TEL_LINK = '1599-3611', 'tel:15993611'
 SMS = 'sms:15993611?&body=' + '%5B%EB%B0%B1%ED%99%94%EC%A0%90%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98%5D%0A%EC%A7%80%EC%A0%90%3A%20%0A%EA%B4%80%EC%8B%AC%20%EB%A7%A4%EC%B2%B4%3A%20%0A%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B8%B0%3A%20'
-LASTMOD = '2026-12-12'
+LASTMOD = '2026-12-16'
+GUIDE_LASTMOD = '2026-12-16'
 
 CSS = r"""
 :root{--ink:#14213d;--ink2:#2a3555;--cream:#f7f3ec;--paper:#fffdf9;--gold:#b8925a;--gold2:#8a6a3c;--line:#e6dfd2;--muted:#6b6f7b}
@@ -111,6 +112,10 @@ DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점 공식 �
               '이 사이트는 드림애드컴이 운영하며, 한화갤러리아 홈페이지가 아닙니다.')
 
 
+# 12/11 은숙 씨 비용 정리 글(2b10b3f에서 booth.html에 직접 넣었던 줄을 생성기로 옮김)
+BOOTH_BLOG = '<p>비용 정리 글: <a href="https://blog.naver.com/dreamadcom_/224512615254" target="_blank" rel="noopener">천안·진주 갤러리아 분양 홍보부스 10일 500만 원 조건 (2026년 12월 기준)</a></p>\n'
+
+
 def page(fn, key, title, desc, img, body, faq=None, crumb=None, extra=None):
     url = BASE + ('' if fn == 'index.html' else fn)
     graph = [
@@ -170,7 +175,7 @@ def page(fn, key, title, desc, img, body, faq=None, crumb=None, extra=None):
 <footer><div class="wrap">
 <p><b>주식회사 드림애드컴</b> · 갤러리아 진주점 공식 광고 대행사 · 천안 센터시티점 광고 집행<br>대표전화 <a href="{TEL_LINK}">{TEL}</a> · 이메일 <a href="mailto:ad3611@naver.com">ad3611@naver.com</a><br>본사 충남 천안시 서북구 불당34길 3-16</p>
 <p>{DISCLAIMER} 갤러리아는 ㈜한화갤러리아의 상표입니다. 광고·부스 문의는 백화점 매장이 아닌 드림애드컴으로 해 주세요.</p>
-<p>LED 홍보차·전광판 차량은 <a href="https://jmy0567-sketch.github.io/dreamadcom/" target="_blank" rel="noopener">드림애드컴 LED 홍보차 홈페이지</a> · <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener">네이버 블로그</a></p>
+{BOOTH_BLOG if fn == 'booth.html' else ''}<p>LED 홍보차·전광판 차량은 <a href="https://jmy0567-sketch.github.io/dreamadcom/" target="_blank" rel="noopener">드림애드컴 LED 홍보차 홈페이지</a> · <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener">네이버 블로그</a></p>
 <p>© 2026 DreamAdcom</p>
 </div></footer>
 <div class="bar"><a class="t" href="{TEL_LINK}">전화 {TEL}</a><a class="m" href="{SMS}">문자 문의</a></div>
@@ -216,7 +221,7 @@ CASE_GALLERY = ('<div class="shots">' + ''.join(
     + '</div><p class="note">모두 드림애드컴이 갤러리아 천안 센터시티점에 실제로 건 광고의 집행 사진입니다.</p>')
 CASES_TABLE = ('<div class="tbl"><table><thead><tr><th>광고주</th><th>업종</th><th>지점</th><th>자리</th><th>크기 (mm)</th></tr></thead><tbody>'
                + ''.join(f'<tr><th>{a}</th><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>' for a, b, c, d, e in CASES)
-               + '</tbody></table></div><p class="note">광고가 걸리면 전경·근경 사진으로 집행 보고서를 드립니다.</p>')
+               + '</tbody></table></div><p class="note">광고가 걸리면 전경·근경 사진으로 집행 보고서를 드립니다. 사례별 자리·크기 정리: <a href="guide/centercity-cases.html" style="font-weight:800">센터시티 집행 사례 가이드</a></p>')
 
 STEPS = """<div class="steps">
 <div class="step"><h3>문의</h3><p>지점, 원하는 자리(부스·벽면·화면), 시기를 알려 주세요</p></div>
@@ -413,7 +418,9 @@ page('jinju.html', 'jinju',
 
 # ---------- sitemap ----------
 urls = ['', 'booth.html', 'cheonan.html', 'jinju.html']
+GUIDE_URLS = ['guide/', 'guide/centercity-cases.html']  # 가이드 글(guide/ 폴더, 따로 작성) — 날짜는 GUIDE_LASTMOD
 open(os.path.join(HERE, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n' for u in urls)
+    + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{GUIDE_LASTMOD}</lastmod></url>\n' for u in GUIDE_URLS) + '</urlset>\n')
 print('built', urls)

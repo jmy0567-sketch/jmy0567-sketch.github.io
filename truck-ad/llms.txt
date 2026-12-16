@@ -30,6 +30,7 @@
 
 ## 페이지
 - [택배차 래핑 광고 안내 (비용·사례·FAQ)](https://jmy0567-sketch.github.io/truck-ad/)
+- [가이드: 택배차 광고 비용, 5대로 한 달 하면 얼마일까요 (월 75만 원 계산·래핑 제작비 별도·진행 순서)](https://jmy0567-sketch.github.io/truck-ad/guide/delivery-truck-ad-cost.html)
 - [최근 사례: 메디움 요양병원 택배차 광고 (네이버 블로그)](https://blog.naver.com/dreamadcom_/224512259566)
 - [드림애드컴 네이버 블로그](https://blog.naver.com/dreamadcom_)
 - [드림애드컴 LED 홍보차 홈페이지](https://jmy0567-sketch.github.io/dreamadcom/)
