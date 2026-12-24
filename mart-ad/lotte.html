@@ -34,8 +34,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .tcall{white-space:nowrap;text-decoration:none;font-weight:800;background:var(--c);color:#fff;border-radius:999px;padding:9px 15px;font-size:14.5px}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:9px;padding-bottom:4px;gap:6px}.nav{order:3;width:100%;margin-left:-6px}.tcall{margin-left:auto;padding:7px 12px;font-size:13.5px}}
 .hero{position:relative;color:#fff;background:#111;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.82) 0%,rgba(10,10,14,.45) 60%,rgba(10,10,14,.1) 100%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.78) 0%,rgba(10,10,14,.42) 62%,rgba(10,10,14,.12) 100%)}
+@media(max-width:760px){.hero:after{background:linear-gradient(180deg,rgba(10,10,14,.25) 0%,rgba(10,10,14,.7) 45%,rgba(10,10,14,.88) 100%)}.hero .wrap{padding:150px 18px 48px}}
 .hero .wrap{position:relative;z-index:1;padding:78px 18px 70px}
 .kicker{display:inline-block;font-size:13.5px;font-weight:800;color:var(--acc);letter-spacing:.02em;margin-bottom:12px}
 .hero h1{font-size:clamp(30px,5.6vw,54px);line-height:1.18;margin:0 0 16px;letter-spacing:-.035em;max-width:760px}
@@ -61,15 +62,15 @@ section{padding:68px 0;scroll-margin-top:120px}section.gray{background:var(--bg2
 section.dark .sh p{color:#c7cad1}section.dark .sh .eb{color:var(--acc)}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.why{padding:16px 18px}.why b{font-size:20px}}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:19px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:15px}
-.card .more{margin-top:auto;padding-top:8px;font-weight:800;color:var(--c);font-size:14.5px}
+.card .more{margin-top:auto;align-self:flex-start;margin-top:10px;font-weight:800;color:var(--c2);background:var(--soft);font-size:15px;padding:9px 14px;border-radius:10px}
 a.card:hover{border-color:var(--c);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .why{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.why b{display:block;font-size:26px;color:var(--c);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.why b{display:block;font-size:24px;color:var(--c);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
 .why span{color:var(--ink2);font-size:15px}
 .media{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:start;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:120px}
 .media:first-of-type{border-top:0}
@@ -81,6 +82,7 @@ a.card:hover{border-color:var(--c);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 table.spec{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 table.spec th,table.spec td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.spec th{width:32%;background:var(--bg2);font-weight:700;color:var(--ink2);white-space:nowrap}
+@media(max-width:520px){table.spec th{white-space:normal;width:30%}table.spec{font-size:14.5px}}
 table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
 .price{color:var(--c2);font-weight:800}
 .note{font-size:13.5px;color:var(--muted);margin-top:10px}
@@ -219,9 +221,9 @@ footer .copy{grid-column:1/-1;border-top:1px solid #262a32;padding-top:18px;font
 <div class="sh"><span class="eb">FREE QUOTE</span><h2>롯데마트 광고 견적 받기</h2><p>지점과 매체를 고르시면 광고료와 제작비를 나눠 견적서로 드립니다.</p></div>
 <form class="quote" id="qf" data-title="롯데마트 광고 견적">
 <div class="row"><label>마트<select data-k="마트" aria-label="마트"><option value=""></option><option value="이마트">이마트</option><option value="홈플러스">홈플러스</option><option value="롯데마트">롯데마트</option><option value="아직 모름(추천 원함)">아직 모름(추천 원함)</option></select></label><label>희망 지점<input data-k="희망 지점" placeholder="예: 천안 서북점, 아산점" aria-label="희망 지점"></label></div><div class="row"><label>광고 매체<select data-k="광고 매체" aria-label="광고 매체"><option value=""></option><option value="쇼핑카트">쇼핑카트</option><option value="카트 패키지(앞·옆면)">카트 패키지(앞·옆면)</option><option value="무빙워크">무빙워크</option><option value="와이드칼라">와이드칼라</option><option value="매장 영상(LIVE TV)">매장 영상(LIVE TV)</option><option value="주차장 POP">주차장 POP</option><option value="화장실 액자">화장실 액자</option><option value="자동문 랩핑">자동문 랩핑</option><option value="아직 모름(추천 원함)">아직 모름(추천 원함)</option></select></label><label>시작 희망<input data-k="시작 희망" placeholder="예: 2월부터 3개월" aria-label="시작 희망"></label></div><div class="row"><label>업종<input data-k="업종" placeholder="예: 치과, 학원, 음식점" aria-label="업종"></label><label>성함·회사<input data-k="성함·회사" placeholder="예: 홍길동 / ○○치과" aria-label="성함·회사"></label></div>
-<button class="btn main" type="submit">문자로 견적 받기</button>
+<button class="btn main" type="submit">견적 요청 문자 작성</button>
 <a class="btn line" href="tel:15993611">바로 전화하기 1599-3611</a>
-<small>누르면 휴대폰 문자 창이 열리고 위 내용이 채워집니다. 보내 주시면 담당자가 확인해 연락드립니다. 이 화면은 내용을 저장하지 않습니다.</small>
+<small>누르면 휴대폰 문자 창이 열리고 위 내용이 채워집니다. 보내 주시면 담당자가 확인해 연락드립니다. 이 화면은 내용을 저장하지 않습니다. 문자 창이 열리지 않으면 전화나 이메일 ad3611@naver.com로 보내 주세요.</small>
 </form></div></section>
 </main>
 <footer><div class="wrap">
@@ -231,7 +233,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #262a32;padding-top:18px;font
 <p class="copy">드림애드컴의 다른 광고: <a href="https://jmy0567-sketch.github.io/dreamadcom/">LED 홍보차</a> · <a href="https://jmy0567-sketch.github.io/bus-ad/">충남 버스·택시·전광판</a> · <a href="https://jmy0567-sketch.github.io/truck-ad/">택배차 광고</a> · <a href="https://jmy0567-sketch.github.io/dept-ad/">갤러리아 광고</a><br>© 2026 (주)드림애드컴 DreamAdcom</p>
 </div></footer>
 <div class="fixbar"><a class="t" href="tel:15993611">☎ 전화 상담</a><a class="s" href="#quote">✉ 문자 견적</a></div>
-<script>(function(){var f=document.getElementById('qf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var L=[],els=f.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){var v=(els[i].value||'').trim();if(v)L.push(els[i].getAttribute('data-k')+': '+v)}var b='['+f.getAttribute('data-title')+']\n'+L.join('\n');location.href='sms:15993611?&body='+encodeURIComponent(b)});var pre=document.querySelectorAll('[data-pick]');for(var j=0;j<pre.length;j++){pre[j].addEventListener('click',function(){var k=this.getAttribute('data-pick'),v=this.getAttribute('data-val'),t=f.querySelector('[data-k="'+k+'"]');if(t){t.value=v;var s=this.parentNode.querySelectorAll('.sel');for(var x=0;x<s.length;x++)s[x].classList.remove('sel');this.classList.add('sel')}})}})();</script>
+<script>(function(){var f=document.getElementById('qf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var L=[],els=f.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){var v=(els[i].value||'').trim();if(v)L.push(els[i].getAttribute('data-k')+': '+v)}var b='['+f.getAttribute('data-title')+']\n'+L.join('\n');location.href='sms:15993611?&body='+encodeURIComponent(b)});var pre=document.querySelectorAll('[data-pick]');for(var j=0;j<pre.length;j++){pre[j].addEventListener('click',function(){var k=this.getAttribute('data-pick'),v=this.getAttribute('data-val'),t=f.querySelector('[data-k="'+k+'"]');if(t){if(t.tagName==='SELECT'){var ok=false;for(var o=0;o<t.options.length;o++){if(t.options[o].value===v)ok=true}if(!ok){var op=document.createElement('option');op.value=v;op.textContent=v;t.appendChild(op)}}t.value=v;var s=this.parentNode.querySelectorAll('.sel');for(var x=0;x<s.length;x++)s[x].classList.remove('sel');this.classList.add('sel')}})}})();</script>
 <script src="//wcs.naver.net/wcslog.js"></script>
 <script>if(!wcs_add)var wcs_add={};var NAD_KEY="s_3b47da5ab269",NA_KEY="88f1dc14c3c978";if(window.wcs){wcs_add["wa"]=NAD_KEY;wcs.inflow("jmy0567-sketch.github.io/mart-ad");wcs_do();wcs_add["wa"]=NA_KEY;wcs_do();}function nadLead(k){var t={tel:"custom001",sms:"custom002",smsform:"lead"}[k];if(!t||!window.wcs||typeof wcs.trans!=="function")return;var p=wcs_add["wa"];try{wcs_add["wa"]=NAD_KEY;wcs.trans({type:t})}catch(e){}finally{wcs_add["wa"]=p}}(function(){var C="Mart";function nt(k){try{if(window.wcs&&typeof wcs.event==="function")wcs.event(C,k)}catch(e){}nadLead(k)}document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var k=/^tel:/i.test(h)?"tel":/^sms:/i.test(h)?"sms":"";if(k)nt(k)},true);document.addEventListener("submit",function(e){if(e.target.id==="qf")nt("smsform")},true)})();</script>
 </body>

@@ -36,8 +36,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .tcall{white-space:nowrap;text-decoration:none;font-weight:800;background:var(--c);color:#fff;border-radius:999px;padding:9px 15px;font-size:14.5px}
 @media(max-width:760px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:9px;padding-bottom:4px;gap:6px}.nav{order:3;width:100%;margin-left:-6px}.tcall{margin-left:auto;padding:7px 12px;font-size:13.5px}}
 .hero{position:relative;color:#fff;background:#111;overflow:hidden}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.82) 0%,rgba(10,10,14,.45) 60%,rgba(10,10,14,.1) 100%)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.78) 0%,rgba(10,10,14,.42) 62%,rgba(10,10,14,.12) 100%)}
+@media(max-width:760px){.hero:after{background:linear-gradient(180deg,rgba(10,10,14,.25) 0%,rgba(10,10,14,.7) 45%,rgba(10,10,14,.88) 100%)}.hero .wrap{padding:150px 18px 48px}}
 .hero .wrap{position:relative;z-index:1;padding:78px 18px 70px}
 .kicker{display:inline-block;font-size:13.5px;font-weight:800;color:var(--acc);letter-spacing:.02em;margin-bottom:12px}
 .hero h1{font-size:clamp(30px,5.6vw,54px);line-height:1.18;margin:0 0 16px;letter-spacing:-.035em;max-width:760px}
@@ -63,15 +64,15 @@ section{padding:68px 0;scroll-margin-top:120px}section.gray{background:var(--bg2
 section.dark .sh p{color:#c7cad1}section.dark .sh .eb{color:var(--acc)}
 .grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.why{padding:16px 18px}.why b{font-size:20px}}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
 .card .bd{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{margin:0;font-size:19px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted);font-size:15px}
-.card .more{margin-top:auto;padding-top:8px;font-weight:800;color:var(--c);font-size:14.5px}
+.card .more{margin-top:auto;align-self:flex-start;margin-top:10px;font-weight:800;color:var(--c2);background:var(--soft);font-size:15px;padding:9px 14px;border-radius:10px}
 a.card:hover{border-color:var(--c);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 .why{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
-.why b{display:block;font-size:26px;color:var(--c);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.why b{display:block;font-size:24px;color:var(--c);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
 .why span{color:var(--ink2);font-size:15px}
 .media{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:start;padding:30px 0;border-top:1px solid var(--line);scroll-margin-top:120px}
 .media:first-of-type{border-top:0}
@@ -83,6 +84,7 @@ a.card:hover{border-color:var(--c);box-shadow:0 8px 24px rgba(0,0,0,.06)}
 table.spec{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 table.spec th,table.spec td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.spec th{width:32%;background:var(--bg2);font-weight:700;color:var(--ink2);white-space:nowrap}
+@media(max-width:520px){table.spec th{white-space:normal;width:30%}table.spec{font-size:14.5px}}
 table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
 .price{color:var(--c2);font-weight:800}
 .note{font-size:13.5px;color:var(--muted);margin-top:10px}
@@ -124,7 +126,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid #262a32;padding-top:18px;font
 .tag{display:inline-block;font-size:12.5px;font-weight:800;color:var(--c2);background:var(--soft);padding:3px 9px;border-radius:6px}
 """
 
-QUOTE_JS = r"""<script>(function(){var f=document.getElementById('qf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var L=[],els=f.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){var v=(els[i].value||'').trim();if(v)L.push(els[i].getAttribute('data-k')+': '+v)}var b='['+f.getAttribute('data-title')+']\n'+L.join('\n');location.href='sms:15993611?&body='+encodeURIComponent(b)});var pre=document.querySelectorAll('[data-pick]');for(var j=0;j<pre.length;j++){pre[j].addEventListener('click',function(){var k=this.getAttribute('data-pick'),v=this.getAttribute('data-val'),t=f.querySelector('[data-k="'+k+'"]');if(t){t.value=v;var s=this.parentNode.querySelectorAll('.sel');for(var x=0;x<s.length;x++)s[x].classList.remove('sel');this.classList.add('sel')}})}})();</script>"""
+QUOTE_JS = r"""<script>(function(){var f=document.getElementById('qf');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var L=[],els=f.querySelectorAll('[data-k]');for(var i=0;i<els.length;i++){var v=(els[i].value||'').trim();if(v)L.push(els[i].getAttribute('data-k')+': '+v)}var b='['+f.getAttribute('data-title')+']\n'+L.join('\n');location.href='sms:15993611?&body='+encodeURIComponent(b)});var pre=document.querySelectorAll('[data-pick]');for(var j=0;j<pre.length;j++){pre[j].addEventListener('click',function(){var k=this.getAttribute('data-pick'),v=this.getAttribute('data-val'),t=f.querySelector('[data-k="'+k+'"]');if(t){if(t.tagName==='SELECT'){var ok=false;for(var o=0;o<t.options.length;o++){if(t.options[o].value===v)ok=true}if(!ok){var op=document.createElement('option');op.value=v;op.textContent=v;t.appendChild(op)}}t.value=v;var s=this.parentNode.querySelectorAll('.sel');for(var x=0;x<s.length;x++)s[x].classList.remove('sel');this.classList.add('sel')}})}})();</script>"""
 
 def analytics(site, nad, cat):
     return ('<script src="//wcs.naver.net/wcslog.js"></script>\n'
@@ -220,9 +222,9 @@ def quote_block(site, title, fields, heading, sub):
 <div class="sh"><span class="eb">FREE QUOTE</span><h2>{heading}</h2><p>{sub}</p></div>
 <form class="quote" id="qf" data-title="{esc(title)}">
 {''.join(pair)}
-<button class="btn main" type="submit">문자로 견적 받기</button>
+<button class="btn main" type="submit">견적 요청 문자 작성</button>
 <a class="btn line" href="{TEL_LINK}">바로 전화하기 {TEL}</a>
-<small>누르면 휴대폰 문자 창이 열리고 위 내용이 채워집니다. 보내 주시면 담당자가 확인해 연락드립니다. 이 화면은 내용을 저장하지 않습니다.</small>
+<small>누르면 휴대폰 문자 창이 열리고 위 내용이 채워집니다. 보내 주시면 담당자가 확인해 연락드립니다. 이 화면은 내용을 저장하지 않습니다. 문자 창이 열리지 않으면 전화나 이메일 {MAIL}로 보내 주세요.</small>
 </form></div></section>"""
 
 def faq_block(faq):
@@ -307,7 +309,7 @@ def build_mart():
 <div class="grid g4">
 <div class="why"><b>장 보는 내내</b><span>카트 광고는 매장에 들어서서 계산할 때까지 손님 눈앞에 있습니다.</span></div>
 <div class="why"><b>매주 다시</b><span>같은 동네 손님이 주마다 다시 오니, 같은 광고를 여러 번 보게 됩니다.</span></div>
-<div class="why"><b>우리 동네만</b><span>원하는 지점만 고르니 가게·병원 주변 손님에게만 알릴 수 있습니다.</span></div>
+<div class="why"><b>우리 동네만</b><span>원하는 지점만 고르니 가게·병원 주변 손님에게 집중해 알릴 수 있습니다.</span></div>
 <div class="why"><b>작게도 크게도</b><span>카트 100대부터 무빙워크·영상까지 예산에 맞춰 고릅니다.</span></div>
 </div></div></section>
 <section class="gray" id="media"><div class="wrap"><div class="sh"><span class="eb">MEDIA</span><h2>마트 광고 매체</h2><p>매체를 누르면 실제 사진과 규격을 볼 수 있습니다. 지점마다 자리와 규격이 조금씩 다릅니다.</p></div>
@@ -330,13 +332,13 @@ def build_mart():
     price = '<span class="price">지점·수량·기간별 견적</span>'
     # 이마트
     em = [
-     media_block(s, "cart", "쇼핑카트 광고", "가장 많이 찾는 매체", "매장에 들어서는 순간부터 계산할 때까지 손님 바로 앞에 보입니다. 장소에 상관없이 손님 동선을 따라 계속 노출됩니다.",
-        [("cart-emart.jpg", "이마트 쇼핑카트 앞면 병원 광고"), ("cart-emart2.jpg", "이마트 쇼핑카트 광고 줄지어 선 모습"), ("cart-handle.jpg", "카트 손잡이 광고")],
+     media_block(s, "cart", "쇼핑카트 광고", "기본 매체", "매장에 들어서는 순간부터 계산할 때까지 손님 바로 앞에 보입니다. 장소에 상관없이 손님 동선을 따라 계속 노출됩니다.",
+        [("cart-emart.jpg", "이마트 쇼핑카트 앞면 병원 광고")],
         [("광고 위치", "카트 앞면"), ("규격", "340 × 330mm"), ("기본 수량", "1구좌 100대"), ("광고료", price)], "장기 계약 시 제작비 조건이 달라질 수 있습니다. 상담 때 안내해 드립니다."),
      media_block(s, "cartpack", "쇼핑카트 패키지", "앞면+옆면 6면", "카트 앞면 2면과 좌우 옆면 4면을 함께 쓰는 패키지입니다. 멀리서도 눈에 띄어 브랜드를 크게 알릴 때 좋습니다.",
         [("cart-emart2.jpg", "이마트 쇼핑카트 앞면·옆면 패키지 광고")],
         [("광고 위치", "앞면 2면 + 좌 2면 + 우 2면 (총 6면)"), ("규격", "앞면 340 × 330mm · 옆면 713 × 430mm"), ("기본 수량", "100대"), ("시안", "앞면 2종 · 옆면 1종 기준"), ("광고료", price)]),
-     media_block(s, "movingwalk", "무빙워크 패키지", "초대형", "층을 오르내리는 손님 대부분이 지나는 무빙워크 양옆 유리면 전체에 붙이고, 위에 행잉 배너를 답니다. 마트 안에서 가장 큰 광고입니다.",
+     media_block(s, "movingwalk", "무빙워크 패키지", "초대형", "층을 오르내리는 손님 대부분이 지나는 무빙워크 양옆 유리면 전체에 붙이고, 위에 행잉 배너를 답니다. 마트 안에서 크게 보이는 대형 광고입니다.",
         [("movingwalk-wrap.jpg", "이마트 무빙워크 양옆 병원 광고"), ("movingwalk.jpg", "대형마트 무빙워크 옆면 광고"), ("hanging-banner.jpg", "무빙워크 위 행잉 배너 광고")],
         [("광고 위치", "무빙워크 유리면 좌우 2면 + 행잉 배너"), ("규격", "약 25,000 × 700mm (점포별 다름) · 행잉 1,000 × 500mm"), ("대상 점포", "복수 층 무빙워크가 있는 점포 (무빙워크가 이마트 임대 공간이 아닌 일부 점포는 불가)"), ("광고료", price)], "보통 1년 이상 길게 진행하는 경우가 많습니다."),
      media_block(s, "widecolor", "와이드칼라", "주차장·입구", "주차장 벽과 매장 입구에 있는 큰 조명 광고판입니다. 차를 타고 오는 손님에게 크게 보입니다.",
@@ -372,7 +374,7 @@ def build_mart():
      media_block(s, "movingwalk", "무빙워크 랩핑", "", "손님 대부분이 층을 오갈 때 쓰는 무빙워크에 붙여 오래, 반복해서 보입니다.",
         [("movingwalk2.jpg", "무빙워크 양옆 요양병원 광고"), ("movingwalk-wrap.jpg", "무빙워크 랩핑 광고")],
         [("규격", "약 2,500 × 60cm × 2면 (점포별 협의)"), ("광고료", price)], "12개월 이상 진행 시 제작비 조건을 따로 안내해 드립니다."),
-     media_block(s, "widecolor", "와이드칼라", "", "매장 입구와 주차장 벽면의 밝은 조명 광고판입니다. 쇼핑카트 광고와 함께 하면 효과가 커집니다.",
+     media_block(s, "widecolor", "와이드칼라", "", "매장 입구와 주차장 벽면의 밝은 조명 광고판입니다. 쇼핑카트 광고와 함께 진행하는 경우가 많습니다.",
         [("widecolor-blog.jpg", "대형마트 와이드칼라 조명 광고")],
         [("규격", "평균 3m × 2m 안팎 (위치별 다름)"), ("조건", "지방 매장은 2개월 이상 또는 2기 이상"), ("광고료", price)]),
      media_block(s, "toilet", "화장실 액자 광고", "", "매장 안 여자화장실 문 안쪽 정면의 A4 액자 광고입니다. 여성 손님을 상대하는 병원·학원·뷰티 업종에 맞습니다.",
@@ -440,7 +442,7 @@ BUS = dict(site_name="드림애드컴 충남 버스·택시 광고", tag="충남
     others=[("LED 홍보차", GH + "dreamadcom/"), ("대형마트 광고", GH + "mart-ad/"), ("택배차 광고", GH + "truck-ad/"), ("갤러리아 광고", GH + "dept-ad/")])
 REG = "천안 아산 공주 보령 서산 논산 계룡 당진 금산 부여 서천 청양 홍성 예산 태안 세종".split()
 BUS_Q = [("광고 종류", "select", ["시내버스", "삼성 통근버스", "택시", "천안 전광판", "여러 개 묶어서(추천 원함)"]), ("지역", "select", REG + ["여러 지역"]),
-         ("대수·구좌", "input", "예: 버스 5대, 택시 20대"), ("시작·기간", "input", "예: 2월부터 3개월"), ("업종", "input", "예: 병원, 분양, 학원"), ("성함·회사", "input", "예: 홍길동 / ○○병원")]
+         ("위치·노선", "input", "예: 천호빌딩 전광판, 천안 시내 노선"), ("대수·구좌", "input", "예: 버스 5대, 택시 20대"), ("시작·기간", "input", "예: 2월부터 3개월"), ("업종", "input", "예: 병원, 분양, 학원"), ("성함·회사", "input", "예: 홍길동 / ○○병원")]
 BUS_STEPS = [("상담", "지역·업종·예산을 말씀해 주시면 버스·택시·전광판 가운데 맞는 매체를 추천합니다."), ("견적서", "대수·기간별 광고료와 제작·부착비를 나눠 드립니다."),
              ("차량·구좌 확인", "원하시는 노선·지역·시작일에 가능한 차량과 자리를 확인합니다."), ("디자인", "규격에 맞춰 시안을 만들어 드리고 함께 고칩니다."), ("부착·보고", "광고를 붙이거나 송출하고 현장 사진을 보내 드립니다. 기간은 부착 완료일부터 셉니다.")]
 BUS_FAQ = [
@@ -454,18 +456,17 @@ BUS_FAQ = [
  ("광고 기간은 언제부터 세나요?", "광고물을 다 붙인 날부터 셉니다. 붙인 뒤 현장 사진을 보내 드립니다.")]
 
 def bus_cases(s):
-    c = [("bus-commuter-side.jpg", "통근버스 옆면 · 분양 광고"), ("bus-nonsan-side.jpg", "논산 시내버스 옆면"), ("bus-sejong-full.jpg", "세종 시내버스"),
-         ("bus-sejong-hospital.jpg", "버스 옆면 · 한방병원"), ("bus-sejong-golf.jpg", "버스 옆면 · 골프장"), ("bus-nonsan-side2.jpg", "시내버스 옆면 · 농자재")]
+    c = [("bus-sejong-hospital.jpg", "버스 옆면 · 한방병원"), ("bus-sejong-golf.jpg", "버스 옆면 · 골프장"), ("bus-nonsan-side2.jpg", "시내버스 옆면 · 농자재"), ("bus-commuter-rear.jpg", "버스 뒷면 · 분양 광고")]
     return "".join(f'<div class="card">{img(s, f, t + " 버스 외부광고")}<div class="bd"><h3 style="font-size:16px">{t}</h3></div></div>' for f, t in c)
 
 def build_bus():
     s = "bus-ad"; cfg = BUS
     reg = "".join(f'<span data-pick="지역" data-val="{r}">{r}</span>' for r in REG)
     desc = "천안·아산 시내버스 광고 1대 월 30만 원. 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고 원청, 천안 전광판 직영. 지역·대수·기간별 견적 1599-3611 (주)드림애드컴"
-    body = f"""<section class="hero">{img(s, 'bus-samsung-side.jpg', '병원 광고를 붙인 삼성 통근버스 옆면', lazy=False)}<div class="wrap">
+    body = f"""<section class="hero">{img(s, 'bus-sejong-full.jpg', '외부광고를 붙인 시내버스', lazy=False)}<div class="wrap">
 <span class="kicker">천안 · 아산 · 충남 15개 시·군 · 세종</span>
-<h1>천안 버스광고 <b>1대 월 30만 원</b>,<br>충남·세종 어디든 진행합니다</h1>
-<p class="lead">시내버스, 삼성 통근버스, 택시, 천안 전광판까지. (주)드림애드컴이 충남·세종 교통광고를 직접 상담하고 부착합니다.</p>
+<h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원</b> (부가세 별도)</h1>
+<p class="lead">충남 15개 시·군과 세종 시내버스·택시, 삼성 통근버스, 천안 전광판까지. 다른 지역과 매체는 견적으로 안내합니다. (주)드림애드컴이 직접 상담하고 부착합니다.</p>
 <div class="btns"><a class="btn main" href="#quote">무료 견적 받기</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
 <div class="trust"><span>충남 15개 시·군 + 세종</span><span>삼성 통근버스 원청</span><span>천안 전광판 직영</span><span>부착 사진 보고</span></div>
 </div></section>
@@ -484,11 +485,11 @@ def build_bus():
 <a class="card" href="billboard.html">{img(s, 'billboard-cheonho.jpg', '신부동 사거리 천호빌딩 곡선형 전광판')}<div class="bd"><span class="tag">직영</span><h3>천안 전광판 광고</h3><p>신부동 천호빌딩 곡선형·쌍용동 일봉산네거리 직영, 1구좌 20초.</p><span class="more">자세히 보기 →</span></div></a>
 </div></div></section>
 {steps_block(BUS_STEPS, "견적부터 부착까지 5단계")}
-<section id="cases"><div class="wrap"><div class="sh"><span class="eb">CASES</span><h2>실제로 붙인 버스광고</h2><p>드림애드컴이 진행한 충남·세종 버스 외부광고입니다.</p></div><div class="grid g3">{bus_cases(s)}</div></div></section>
+<section id="cases"><div class="wrap"><div class="sh"><span class="eb">CASES</span><h2>실제로 붙인 버스광고</h2><p>드림애드컴이 진행한 충남·세종 버스 외부광고입니다.</p></div><div class="grid g4">{bus_cases(s)}</div></div></section>
 {faq_block(BUS_FAQ)}
 {quote_block(s, '버스·택시 광고 견적', BUS_Q, '지역·대수·기간을 알려 주세요', '모르는 칸은 비워 두셔도 됩니다. 업종과 지역만 알려 주셔도 맞는 매체를 추천해 드립니다.')}"""
     write(s, "index.html", page(s, cfg, "index.html", "천안 버스광고 1대 월 30만 원 | 충남·세종 시내버스·택시 광고 - 드림애드컴 1599-3611", desc, body, None, faq=BUS_FAQ,
-        extra_ld=[{"@type": "Service", "name": "충남·세종 시내버스 외부광고", "serviceType": "버스광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "City", "name": r} for r in REG],
+        extra_ld=[{"@type": "Service", "name": "충남·세종 시내버스 외부광고", "serviceType": "버스광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "AdministrativeArea", "name": r} for r in REG],
                    "offers": {"@type": "Offer", "price": "300000", "priceCurrency": "KRW", "description": "천안·아산 시내버스 외부광고 1대 1개월 (부가세 별도)", "eligibleRegion": [{"@type": "City", "name": "천안"}, {"@type": "City", "name": "아산"}]}}]))
 
     # 삼성 통근버스
@@ -519,10 +520,10 @@ def build_bus():
 {faq_block(TAXI_FAQ)}
 {quote_block(s, '택시 광고 견적', BUS_Q, '택시 광고 견적 받기', '지역과 대수, 기간을 알려 주시면 가능한 택시를 확인해 드립니다.')}"""
     write(s, "taxi.html", page(s, cfg, "taxi.html", "충남 택시광고 | 천안·아산·서산·당진·홍성 등 15개 시·군·세종 택시 외부광고 - 드림애드컴", "충남 15개 시·군과 세종 택시 외부광고 직접 진행. 택시 양옆 약 220×145cm, 1대·1개월 단위, 지역·대수·기간별 견적. 서울대정병원·타이어뱅크 사례. 상담 1599-3611", body, [("택시광고", "taxi.html")], faq=TAXI_FAQ, og_img="taxi-side.jpg",
-        extra_ld=[{"@type": "Service", "name": "충남·세종 택시 외부광고", "serviceType": "택시광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "City", "name": r} for r in REG]}]))
+        extra_ld=[{"@type": "Service", "name": "충남·세종 택시 외부광고", "serviceType": "택시광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "AdministrativeArea", "name": r} for r in REG]}]))
 
     # 전광판
-    BB = [("cheonho", "신부동 사거리 천호빌딩 곡선형 전광판", "직영", "천안 최초의 곡선형 대형 전광판입니다. 천안종합터미널과 백화점, 먹자골목이 모여 하루 수십만 명이 오가는 신부동 사거리 한가운데에 있습니다. 2026년 5월 곡선형으로 새로 바꿔 사거리 여러 방향에서 잘 보입니다.",
+    BB = [("cheonho", "신부동 사거리 천호빌딩 곡선형 전광판", "직영", "천안 최초의 곡선형 대형 전광판입니다. 천안종합터미널과 백화점, 먹자골목이 모인 신부동 사거리 한가운데에 있습니다. 2026년 5월 곡선형으로 새로 바꿔 사거리 여러 방향에서 잘 보입니다.",
            [("billboard-cheonho.jpg", "신부동 사거리 천호빌딩 옥상 곡선형 LED 전광판"), ("billboard-cheonho2.jpg", "천호빌딩 곡선형 전광판 송출 화면"), ("billboard-cheonho-map.jpg", "천호빌딩 전광판 위치 지도")],
            [("주소", "천안시 동남구 만남로 58 (신부동 천호빌딩) 3층 옥상"), ("송출", "1구좌 20초 · 영상, 이미지, 문자"), ("과금 단위", "1개월"), ("광고료", '<span class="price">기간별 견적</span> (부가세 별도)')]),
           ("ilbongsan", "쌍용동 일봉산네거리 전광판", "직영", "충무로와 불당대로가 만나는 큰 교차로, 타올랜드 건물 옥상의 대형 전광판입니다. 신호를 기다리는 운전자 정면에 화면이 있습니다. 충남콘텐츠진흥원, 천안시티FC, 하나투어 광고가 이곳에서 나갔습니다.",
@@ -534,7 +535,7 @@ def build_bus():
            [("billboard-nampa.jpg", "남파오거리 동상 옆 건물 옥상 LED 전광판"), ("billboard-nampa2.jpg", "남파오거리 전광판 송출 화면")], [("위치", "천안 남파오거리"), ("광고료", '<span class="price">견적</span>')])]
     blocks = "".join(media_block(s, i, n, b, d, p, r) for i, n, b, d, p, r in BB).replace('data-pick="광고 매체"', 'data-pick="광고 종류"').replace('data-val="신부동 사거리 천호빌딩 곡선형 전광판"', 'data-val="천안 전광판"')
     import re as _re
-    blocks = _re.sub(r'data-pick="광고 종류" data-val="[^"]*"', 'data-pick="광고 종류" data-val="천안 전광판"', blocks)
+    blocks = blocks.replace('data-pick="광고 종류"', 'data-pick="위치·노선"')
     BB_FAQ = [BUS_FAQ[5], ("영상이 없어도 되나요?", "네. 이미지나 문자로도 송출할 수 있고, 준비된 영상이 없으면 상담 때 말씀해 주세요."), ("사진에 줄무늬가 보이는데 고장인가요?", "아닙니다. 카메라와 전광판 화면 방식 차이로 사진에만 생기는 무늬입니다.")]
     body = f"""<div class="wrap page-hero"><span class="tag">천호빌딩 · 일봉산네거리 직영</span><h1>천안 전광판 광고</h1><p>신부동 사거리 천호빌딩 곡선형 전광판과 쌍용동 일봉산네거리 전광판은 (주)드림애드컴이 직접 운영합니다. 신부동 민현빌딩, 남파오거리 전광판까지 천안에서 차와 사람이 많이 모이는 네 곳을 한 번에 비교해 고르실 수 있습니다.</p>
 <div class="sub-links chips"><a href="#cheonho">천호빌딩</a><a href="#ilbongsan">일봉산네거리</a><a href="#sinbu">민현빌딩</a><a href="#nampa">남파오거리</a></div></div>
