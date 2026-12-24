@@ -1,7 +1,16 @@
-# 드림애드컴 충남·세종 버스·택시 광고
+# 드림애드컴 충남·세종 버스·택시·전광판 광고
 
-> (주)드림애드컴 · 상담 1599-3611 · ad3611@naver.com · 충남 천안시 서북구 불당34길 3-16
+> (주)드림애드컴은 천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고(원청), 천안 전광판(직영)을 진행합니다. 상담 1599-3611 · ad3611@naver.com · 본사 충남 천안시 서북구 불당34길 3-16
 
-- https://jmy0567-sketch.github.io/bus-ad/
-- https://jmy0567-sketch.github.io/bus-ad/taxi.html
-- https://jmy0567-sketch.github.io/bus-ad/billboard.html
+## 핵심 사실
+- 천안·아산 시내버스 외부광고: 1대 1개월 30만 원(부가세 별도)
+- 진행 지역: 천안, 아산, 공주, 보령, 서산, 논산, 계룡, 당진, 금산, 부여, 서천, 청양, 홍성, 예산, 태안, 세종
+- 삼성 통근버스(천안·아산) 외부광고: 드림애드컴 원청, 노선·대수·기간별 견적
+- 택시 외부광고: 양옆 2면 약 220×145cm, 1대·1개월 단위, 지역·대수·기간별 견적
+- 천안 전광판: 신부동 사거리 천호빌딩 곡선형(동남구 만남로 58, 직영), 쌍용동 일봉산네거리 15m×10m(직영), 민현빌딩·남파오거리 상담, 1구좌 20초
+
+## 페이지
+- https://jmy0567-sketch.github.io/bus-ad/ : 충남·세종 버스광고
+- https://jmy0567-sketch.github.io/bus-ad/samsung.html : 삼성 통근버스 광고
+- https://jmy0567-sketch.github.io/bus-ad/taxi.html : 충남·세종 택시광고
+- https://jmy0567-sketch.github.io/bus-ad/billboard.html : 천안 전광판 광고
