@@ -465,7 +465,7 @@ def build_bus():
     desc = "천안·아산 시내버스 광고 1대 월 30만 원. 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고 원청, 천안 전광판 직영. 지역·대수·기간별 견적 1599-3611 (주)드림애드컴"
     body = f"""<section class="hero">{img(s, 'bus-sejong-full.jpg', '외부광고를 붙인 시내버스', lazy=False)}<div class="wrap">
 <span class="kicker">천안 · 아산 · 충남 15개 시·군 · 세종</span>
-<h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원</b> (부가세 별도)</h1>
+<h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원</b><small style="display:block;font-size:15px;font-weight:600;color:#d9dce3;margin-top:8px;letter-spacing:0">부가세 별도 · 1대 1개월 기준</small></h1>
 <p class="lead">충남 15개 시·군과 세종 시내버스·택시, 삼성 통근버스, 천안 전광판까지. 다른 지역과 매체는 견적으로 안내합니다. (주)드림애드컴이 직접 상담하고 부착합니다.</p>
 <div class="btns"><a class="btn main" href="#quote">무료 견적 받기</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
 <div class="trust"><span>충남 15개 시·군 + 세종</span><span>삼성 통근버스 원청</span><span>천안 전광판 직영</span><span>부착 사진 보고</span></div>
@@ -488,7 +488,7 @@ def build_bus():
 <section id="cases"><div class="wrap"><div class="sh"><span class="eb">CASES</span><h2>실제로 붙인 버스광고</h2><p>드림애드컴이 진행한 충남·세종 버스 외부광고입니다.</p></div><div class="grid g4">{bus_cases(s)}</div></div></section>
 {faq_block(BUS_FAQ)}
 {quote_block(s, '버스·택시 광고 견적', BUS_Q, '지역·대수·기간을 알려 주세요', '모르는 칸은 비워 두셔도 됩니다. 업종과 지역만 알려 주셔도 맞는 매체를 추천해 드립니다.')}"""
-    write(s, "index.html", page(s, cfg, "index.html", "천안 버스광고 1대 월 30만 원 | 충남·세종 시내버스·택시 광고 - 드림애드컴 1599-3611", desc, body, None, faq=BUS_FAQ,
+    write(s, "index.html", page(s, cfg, "index.html", "천안·아산 시내버스 광고 1대 월 30만 원 | 충남·세종 버스·택시 광고 - 드림애드컴", desc, body, None, faq=BUS_FAQ,
         extra_ld=[{"@type": "Service", "name": "충남·세종 시내버스 외부광고", "serviceType": "버스광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "AdministrativeArea", "name": r} for r in REG],
                    "offers": {"@type": "Offer", "price": "300000", "priceCurrency": "KRW", "description": "천안·아산 시내버스 외부광고 1대 1개월 (부가세 별도)", "eligibleRegion": [{"@type": "City", "name": "천안"}, {"@type": "City", "name": "아산"}]}}]))
 
