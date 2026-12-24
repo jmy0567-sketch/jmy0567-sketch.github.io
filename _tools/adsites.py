@@ -533,7 +533,7 @@ def build_bus():
            [("billboard-sinbu.jpg", "신부동 터미널 앞 민현빌딩 전광판"), ("billboard-sinbu-street.jpg", "사람이 많은 신부동 거리와 전광판")], [("위치", "신부동 천안종합터미널 앞"), ("광고료", '<span class="price">견적</span>')]),
           ("nampa", "남파오거리 전광판", "", "천안 동남권 주민에게 익숙한 교차로입니다. 다섯 방향에서 들어오는 차와 주변 보행자에게 보입니다. 병원, 매장 오픈, 분양 광고에 잘 맞습니다.",
            [("billboard-nampa.jpg", "남파오거리 동상 옆 건물 옥상 LED 전광판"), ("billboard-nampa2.jpg", "남파오거리 전광판 송출 화면")], [("위치", "천안 남파오거리"), ("광고료", '<span class="price">견적</span>')])]
-    blocks = "".join(media_block(s, i, n, b, d, p, r) for i, n, b, d, p, r in BB).replace('data-pick="광고 매체"', 'data-pick="광고 종류"').replace('data-val="신부동 사거리 천호빌딩 곡선형 전광판"', 'data-val="천안 전광판"')
+    blocks = "".join(media_block(s, i, n, b, d, p, r) for i, n, b, d, p, r in BB).replace('data-pick="광고 매체"', 'data-pick="광고 종류"')
     import re as _re
     blocks = blocks.replace('data-pick="광고 종류"', 'data-pick="위치·노선"')
     BB_FAQ = [BUS_FAQ[5], ("영상이 없어도 되나요?", "네. 이미지나 문자로도 송출할 수 있고, 준비된 영상이 없으면 상담 때 말씀해 주세요."), ("사진에 줄무늬가 보이는데 고장인가요?", "아닙니다. 카메라와 전광판 화면 방식 차이로 사진에만 생기는 무늬입니다.")]
