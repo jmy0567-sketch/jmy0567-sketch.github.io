@@ -1,6 +1,6 @@
 # 드림애드컴 충남·세종 버스·택시·전광판 광고
 
-> (주)드림애드컴은 천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고(원청), 천안 전광판(직영)을 진행합니다. 상담 1599-3611 · ad3611@naver.com · 본사 충남 천안시 서북구 불당34길 3-16
+> (주)드림애드컴은 천안·아산 시내버스, 충남 15개 시·군과 세종 버스, 충남 택시 외부광고, 삼성 통근버스 광고(원청), 천안 전광판(직영)을 진행합니다. 상담 1599-3611 · ad3611@naver.com · 본사 충남 천안시 서북구 불당34길 3-16
 
 ## 핵심 사실
 - 천안·아산 시내버스 외부광고: 1대 1개월 30만 원(부가세 별도)
@@ -16,3 +16,18 @@
 - https://jmy0567-sketch.github.io/bus-ad/billboard.html : 천안 전광판 광고
 - https://jmy0567-sketch.github.io/bus-ad/billboard-sinbu.html : 신부동 천호빌딩 곡선형 전광판 월 300만 원
 - https://jmy0567-sketch.github.io/bus-ad/billboard-ilbongsan.html : 일봉산네거리 15m×10m 전광판 월 400만 원
+
+## 충남 지역별 버스광고
+- 지역별 안내: https://jmy0567-sketch.github.io/bus-ad/chungnam.html
+- 천안 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-cheonan.html
+- 아산 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-asan.html
+- 서산 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-seosan.html
+- 논산·계룡 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-nonsan.html
+- 당진 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-dangjin.html
+- 보령 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-boryeong.html
+- 홍성 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-hongseong.html
+- 예산 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-yesan.html
+- 태안 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-taean.html
+- 세종 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-sejong.html
+- 서천 버스광고: https://jmy0567-sketch.github.io/bus-ad/bus-seocheon.html
+- 천안·아산 1대 월 30만 원(부가세 별도), 다른 지역은 노선·대수별 전화 견적. 후면·제작·부착비 별도. 문의 전화 1599-3611.
