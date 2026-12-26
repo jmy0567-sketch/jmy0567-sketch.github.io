@@ -178,7 +178,7 @@ def page(fn, key, title, desc, img, body, faq=None, crumb=None, extra=None):
 {BOOTH_BLOG if fn == 'booth.html' else ''}<p>LED 홍보차·전광판 차량은 <a href="https://jmy0567-sketch.github.io/dreamadcom/" target="_blank" rel="noopener">드림애드컴 LED 홍보차 홈페이지</a> · <a href="https://blog.naver.com/dreamadcom_" target="_blank" rel="noopener">네이버 블로그</a></p>
 <p>© 2026 DreamAdcom</p>
 </div></footer>
-<div class="bar"><a class="t" href="{TEL_LINK}">전화 {TEL}</a><a class="m" href="{SMS}">문자 문의</a></div>
+<div class="bar"><a class="t" href="{TEL_LINK}">전화 {TEL}</a></div>
 <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">if(!wcs_add) var wcs_add = {{}};wcs_add["wa"] = "88f1dc14c3c978";if(window.wcs){{wcs_do();}}</script>
 <script>/* tap-count: 네이버 애널리틱스 페이지 분석에서 nt_tap=tel|sms|kakao|sms-form 주소로 집계 */(function(){{function nt(k){{try{{if(!window.wcs||typeof wcs_do!=="function")return;var u=location.href,s=location.search;history.replaceState(history.state,"",location.pathname+(s?s+"&":"?")+"nt_tap="+k+location.hash);wcs_do();history.replaceState(history.state,"",u)}}catch(e){{}}}}document.addEventListener("click",function(e){{var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";var k=/^tel:/i.test(h)?"tel":/^sms:/i.test(h)?"sms":/kakao\\.com|kakao\\.me/i.test(h)?"kakao":"";if(k)nt(k)}},true);document.addEventListener("submit",function(e){{if(e.target.classList&&e.target.classList.contains("quick-quote"))nt("sms-form")}},true)}})();</script>
@@ -193,7 +193,7 @@ CONTACT = f"""<section id="contact"><div class="wrap"><div class="cta">
 <h2>원하시는 지점과 시기만 알려 주세요</h2>
 <p>비어 있는 자리와 일정을 확인해 바로 안내해 드립니다.</p>
 <a class="big" href="{TEL_LINK}">{TEL}</a>
-<div class="btns" style="justify-content:center"><a class="btn gold" href="{TEL_LINK}">전화 상담</a><a class="btn line" href="{SMS}">문자로 문의</a></div>
+<div class="btns" style="justify-content:center"><a class="btn gold" href="{TEL_LINK}">전화 상담</a></div>
 <p class="notice" style="margin:18px auto 0">{DISCLAIMER}</p>
 </div></div></section>"""
 
