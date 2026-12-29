@@ -111,7 +111,7 @@ a.case:hover{border-color:var(--c)}
 .quote .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.quote .row{grid-template-columns:1fr}}
 .quote small{color:var(--muted);font-size:13px}
 .crumb{font-size:13.5px;color:var(--muted);padding:14px 0 0}.crumb a{text-decoration:none}.crumb a:hover{color:var(--c)}
-.page-hero{padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.page-hero{padding:34px 18px 26px;border-bottom:1px solid var(--line)}
 .page-hero h1{font-size:clamp(28px,4.6vw,44px);line-height:1.2;margin:8px 0 12px;letter-spacing:-.035em}
 .page-hero p{margin:0;color:var(--ink2);max-width:760px;font-size:17px}
 .sub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -566,3 +566,5 @@ def build_bus():
 
 if __name__ == "__main__":
     build_mart(); build_bus(); print("ok")
+
+# 빌드 뒤에는 꼭: python -X utf8 ~/.claude/skills/shinbuldang-aeo/scripts/answer_box.py 와 unify_entity.py 를 돌린다(바로 답 칸·업체 이름표가 지워짐)

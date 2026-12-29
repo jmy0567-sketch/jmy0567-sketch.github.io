@@ -1,0 +1,19 @@
+# 신불당아트센터 · 드림애드컴 (천안 불당동)
+
+> 충청남도 천안시 서북구 불당34길 3-16 한 건물에 있는 두 사업입니다. 신불당아트센터는 공연장, 갤러리, 카페, 세미나실, 이벤트홀이 있는 복합문화공간(1533-8771)이고, 드림애드컴은 옥외광고 회사(1599-3611)입니다. 2026년 12월 29일 기준이며 요금은 모두 부가세 별도입니다.
+
+## 신불당아트센터 (1533-8771, 공식 홈페이지 https://www.신불당아트센터.com)
+- [아트홀](https://jmy0567-sketch.github.io/arthall-homepage/): 1층 약 150석 공연장, 그랜드 피아노, 400인치 LED. 대관 4시간 70만 원부터
+- [세미나실](https://jmy0567-sketch.github.io/arthall-homepage/seminar.html): 3층 13~48석, 2시간 13만 원부터
+- [이벤트홀](https://jmy0567-sketch.github.io/arthall-homepage/family.html): 5층 100석, 2시간 50만 원
+- [M갤러리](https://jmy0567-sketch.github.io/arthall-homepage/mgallery/): 2층, 매일 10:00~20:00 무료 관람, 전관 대관 하루 19만 원(7일 이상)
+- [멜버른커피하우스](https://jmy0567-sketch.github.io/arthall-homepage/cafe.html): 1층 카페, 매일 09:00~22:00
+
+## 드림애드컴 (1599-3611)
+- [LED 홍보차](https://jmy0567-sketch.github.io/dreamadcom/): 1톤 양면 하루 6시간 65만 원부터(기사, 유류비 포함), 전국
+- [택배차 광고](https://jmy0567-sketch.github.io/truck-ad/): 1대 월 15만 원, 5대부터(래핑 제작비 별도), 전국
+- [버스 광고](https://jmy0567-sketch.github.io/bus-ad/): 천안·아산 시내버스 1대 1개월 30만 원, 충남·세종 견적
+- [택시 광고](https://jmy0567-sketch.github.io/bus-ad/taxi.html): 충남 택시 외부광고, 견적
+- [천안 전광판](https://jmy0567-sketch.github.io/bus-ad/billboard.html): 신부동 곡선형 월 300만 원, 일봉산네거리 월 400만 원
+- [갤러리아 백화점 광고](https://jmy0567-sketch.github.io/dept-ad/): 천안 센터시티 와이드 컬러 1개월 150만 원, 홍보부스 10일 500만 원, 진주점 공식 광고 대행사
+- [대형마트 광고](https://jmy0567-sketch.github.io/mart-ad/): 이마트·홈플러스·롯데마트, 견적
