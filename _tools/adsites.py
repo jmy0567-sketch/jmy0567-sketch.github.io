@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # 드림애드컴 매체별 사이트 생성기: 대형마트(mart-ad) · 충남 버스·택시·전광판(bus-ad)
 # 사용: python _tools/adsites.py   → mart-ad/*.html, bus-ad/*.html, sitemap.xml, robots.txt, llms.txt
-# 원칙: 사실만. 가격은 대표님이 확인한 것만(천안·아산 시내버스 1대 월 30만 원). 옛 사이트(2024) 가격은 확인 전까지 "견적".
+# 원칙: 사실만. 가격은 대표님이 확인한 것만(천안·아산 시내버스 1대 월 30만 원부터). 옛 사이트(2024) 가격은 확인 전까지 "견적".
 import json, os, html as H
 from PIL import Image
 
@@ -196,7 +196,7 @@ def page(site, cfg, fn, title, desc, body, crumbs, extra_ld=None, faq=None, og_i
 </main>
 <footer><div class="wrap">
 <div><h4>(주)드림애드컴 · {esc(cfg['tag'])}</h4><p style="margin:0">{cfg['about']}</p></div>
-<div><h4>상담</h4><ul><li>대표전화 <a href="{TEL_LINK}" style="color:#fff;font-weight:800">{TEL}</a></li><li>이메일 <a href="mailto:{MAIL}">{MAIL}</a></li><li>평일 09:00~18:00</li><li>본사 {ADDR}</li><li><a href="https://blog.naver.com/dreamadcom_" rel="noopener" target="_blank">네이버 블로그</a></li></ul></div>
+<div><h4>상담</h4><ul><li>대표전화 <a href="{TEL_LINK}" style="color:#fff;font-weight:800">{TEL}</a></li><li>이메일 <a href="mailto:{MAIL}">{MAIL}</a></li><li>평일 10:00~18:00</li><li>본사 {ADDR}</li><li><a href="https://blog.naver.com/dreamadcom_" rel="noopener" target="_blank">네이버 블로그</a></li></ul></div>
 <div><h4>안내</h4><ul>{links}</ul></div>
 <p class="copy">드림애드컴의 다른 광고: {other}<br>© 2026 (주)드림애드컴 DreamAdcom</p>
 </div></footer>
@@ -271,7 +271,7 @@ MART_FAQ = [
  ("쇼핑카트 광고는 몇 대부터 가능한가요?", "보통 한 지점 100대가 기본 단위입니다. 마트와 지점, 매체(앞면만 또는 앞·옆면 패키지)에 따라 기본 수량과 최소 기간이 다르니 상담 때 정확히 안내해 드립니다."),
  ("최소 몇 개월 해야 하나요?", "매체마다 다릅니다. 짧게는 1개월부터 가능한 매체가 있고, 무빙워크처럼 1년 이상 길게 하시는 경우가 많은 매체도 있습니다. 지방 매장은 수량이나 기간 조건이 붙을 수 있습니다."),
  ("디자인이 없어도 되나요?", "네. 광고 내용과 사진·로고를 주시면 매체 규격에 맞춰 시안을 만들어 드립니다. 매장 영상(LIVE TV)은 영상이 없으시면 간단한 사진형 영상으로 만들어 드립니다."),
- ("병원·의원도 마트 광고를 할 수 있나요?", "네. 병원·치과·한의원 광고가 마트 광고에서 많이 쓰입니다. 의료광고는 내용에 따라 사전 심의가 필요할 수 있어, 시안 단계에서 함께 확인해 드립니다."),
+ ("병원·의원도 마트 광고를 할 수 있나요?", "네. 병원·치과·한의원 광고가 마트 광고에서 많이 쓰입니다. 의료광고 심의는 병원에서 받으셔야 합니다."),
  ("어떤 업종이 마트 광고를 많이 하나요?", "마트 주변에 사는 가족 손님을 상대하는 병원·치과·학원·미용실·음식점·분양 현장·지역 행사가 많이 합니다. 손님이 장 보러 오는 그 동네에 이름을 꾸준히 보여 주는 광고이기 때문입니다."),
  ("광고가 실제로 붙었는지 어떻게 아나요?", "부착이나 송출을 시작하면 현장 사진을 찍어 보내 드립니다. 계약 기간은 광고물을 다 붙인 날부터 셉니다.")]
 MART_STEPS = [("매체·지점 상담", "업종과 예산을 말씀해 주시면 맞는 매체와 지점을 추천해 드립니다."), ("견적서", "광고료·제작비·수량·기간을 나눠 적은 견적서를 드립니다."),
@@ -354,7 +354,7 @@ def build_mart():
     body = f"""<div class="wrap page-hero"><span class="tag">이마트</span><h1>이마트 광고</h1><p>쇼핑카트, 카트 패키지, 무빙워크, 와이드칼라, 매장 영상(LIVE TV), 주차장 POP. 원하는 이마트 지점에 맞는 매체를 골라 보세요.</p>
 <div class="sub-links chips"><a href="#cart">쇼핑카트</a><a href="#cartpack">카트 패키지</a><a href="#movingwalk">무빙워크</a><a href="#widecolor">와이드칼라</a><a href="#livetv">매장 영상</a><a href="#pop">주차장 POP</a><a href="#stores">충청권 지점</a></div></div>
 <section style="padding-top:20px"><div class="wrap">{''.join(em)}</div></section>
-<section class="gray" id="stores"><div class="wrap"><div class="sh"><span class="eb">STORES</span><h2>충청권 이마트 진행 지점</h2><p>드림애드컴이 광고를 진행해 온 충청권 지점입니다. 다른 지역 이마트도 전국 어디든 상담해 드립니다.</p></div>
+<section class="gray" id="stores"><div class="wrap"><div class="sh"><span class="eb">STORES</span><h2>충청권 이마트 상담 지점</h2><p>상담 가능한 충청권 지점입니다. 다른 지역 이마트도 전국 어디든 상담해 드립니다.</p></div>
 <div class="regions">{''.join(f'<span data-pick="희망 지점" data-val="이마트 {n}">이마트 {n}</span>' for n in ['천안서북점', '천안점', '천안터미널점', '아산점', '펜타포트점', '서산점', '보령점'])}</div>
 <p class="note">지점을 누르면 아래 견적 칸에 채워집니다. 구좌(빈자리)는 시기에 따라 바뀌니 전화로 확인해 드립니다.</p></div></section>
 {steps_block(MART_STEPS)}
@@ -414,7 +414,7 @@ def build_mart():
 
     llms = f"""# 드림애드컴 대형마트 광고
 
-> (주)드림애드컴은 전국 이마트·홈플러스·롯데마트 매장 광고를 대행합니다. 상담 {TEL} · {MAIL} · 본사 {ADDR} · 평일 09:00~18:00
+> (주)드림애드컴은 전국 이마트·홈플러스·롯데마트 매장 광고를 대행합니다. 상담 {TEL} · {MAIL} · 본사 {ADDR} · 평일 10:00~18:00
 
 ## 매체
 - 쇼핑카트 광고: 이마트 앞면 340×330mm(100대 1구좌), 홈플러스 평균 360×320mm, 롯데마트 37×32cm 2면(100대 이상)
@@ -438,7 +438,7 @@ BUS_CSS = CSS.replace("--c:#d6262f;--c2:#a81a22;--soft:#fff1f1", "--c:#1f3a8a;--
 BUS = dict(site_name="드림애드컴 충남 버스·택시 광고", tag="충남·세종 버스·택시 광고", mark="B", color="#1f3a8a", nad="s_1f161a5dcb95", cat="Bus", og="bus-samsung-side.jpg",
     css=BUS_CSS,
     nav=[("버스광고", "./"), ("삼성 통근버스", "samsung.html"), ("택시광고", "taxi.html"), ("천안 전광판", "billboard.html"), ("견적 문의", "#quote")],
-    about="천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고<br>삼성 통근버스 광고 원청 · 천안 신부동 천호빌딩 · 쌍용동 일봉산네거리 전광판 직영",
+    about="천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고<br>삼성 통근버스 광고 · 천안 신부동 천호빌딩 · 쌍용동 일봉산네거리 전광판 직영",
     others=[("LED 홍보차", GH + "dreamadcom/"), ("대형마트 광고", GH + "mart-ad/"), ("택배차 광고", GH + "truck-ad/"), ("갤러리아 광고", GH + "dept-ad/")])
 REG = "천안 아산 공주 보령 서산 논산 계룡 당진 금산 부여 서천 청양 홍성 예산 태안 세종".split()
 BUS_Q = [("광고 종류", "select", ["시내버스", "삼성 통근버스", "택시", "천안 전광판", "여러 개 묶어서(추천 원함)"]), ("지역", "select", REG + ["여러 지역"]),
@@ -446,10 +446,10 @@ BUS_Q = [("광고 종류", "select", ["시내버스", "삼성 통근버스", "�
 BUS_STEPS = [("상담", "지역·업종·예산을 말씀해 주시면 버스·택시·전광판 가운데 맞는 매체를 추천합니다."), ("견적서", "대수·기간별 광고료와 제작·부착비를 나눠 드립니다."),
              ("차량·구좌 확인", "원하시는 노선·지역·시작일에 가능한 차량과 자리를 확인합니다."), ("디자인", "규격에 맞춰 시안을 만들어 드리고 함께 고칩니다."), ("부착·보고", "광고를 붙이거나 송출하고 현장 사진을 보내 드립니다. 기간은 부착 완료일부터 셉니다.")]
 BUS_FAQ = [
- ("천안 시내버스 광고비는 얼마인가요?", "천안·아산 시내버스 외부광고는 1대 1개월 30만 원입니다(부가세 별도). 대수와 기간, 광고면에 따라 정확한 금액은 견적서로 드립니다."),
+ ("천안 시내버스 광고비는 얼마인가요?", "천안·아산 시내버스 외부광고는 1대 한 달 30만 원부터입니다(부가세 별도, 제작·부착비 별도). 대수와 기간, 광고면에 따라 정확한 금액은 견적서로 드립니다."),
  ("천안·아산 말고 다른 충남 지역도 되나요?", "네. 공주·보령·서산·논산·계룡·당진·금산·부여·서천·청양·홍성·예산·태안 등 충남 15개 시·군과 세종 버스·택시 광고를 모두 진행합니다. 지역마다 노선과 대수가 달라 상담 후 견적을 드립니다."),
  ("버스 몇 대부터 할 수 있나요?", "1대부터 상담 가능합니다. 다만 같은 동네에 여러 번 보이게 하려면 여러 대를 함께 하시는 경우가 많습니다. 예산에 맞춰 대수를 추천해 드립니다."),
- ("삼성 통근버스 광고는 어떤 광고인가요?", "천안·아산을 오가는 삼성 통근버스 외부에 붙이는 광고입니다. 드림애드컴이 원청으로 직접 진행합니다. 출퇴근 시간마다 같은 길을 지나 지역 직장인과 주민에게 매일 보입니다."),
+ ("삼성 통근버스 광고는 어떤 광고인가요?", "천안·아산을 오가는 삼성 통근버스 외부에 붙이는 광고입니다. 드림애드컴이 통근버스들과 계약해 직접 진행합니다. 출퇴근 시간마다 같은 길을 지나 지역 직장인과 주민에게 매일 보입니다."),
  ("택시 광고는 어떻게 붙나요?", "택시 양옆 문 쪽에 광고면 약 220 × 145cm(차종에 따라 조금 다름)로 붙입니다. 택시는 정해진 노선 없이 골목·상가·병원·역 앞까지 다녀 동네 안에서 이름을 알리기에 좋습니다."),
  ("천안 전광판 광고는 어디에 있나요?", "신부동 사거리 천호빌딩 곡선형 전광판과 쌍용동 일봉산네거리 전광판은 드림애드컴이 직영합니다. 신부동 민현빌딩, 남파오거리 전광판도 함께 상담해 드립니다. 1구좌 20초입니다."),
  ("디자인은 누가 하나요?", "직접 만드신 디자인을 쓰셔도 되고, 내용과 사진을 주시면 저희가 규격에 맞춰 시안을 만들어 드립니다."),
@@ -462,25 +462,25 @@ def bus_cases(s):
 def build_bus():
     s = "bus-ad"; cfg = BUS
     reg = "".join(f'<span data-pick="지역" data-val="{r}">{r}</span>' for r in REG)
-    desc = "천안·아산 시내버스 광고 1대 월 30만 원. 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고 원청, 천안 전광판 직영. 지역·대수·기간별 견적 1599-3611 (주)드림애드컴"
+    desc = "천안·아산 시내버스 광고 1대 월 30만 원부터. 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고, 천안 전광판 직영. 지역·대수·기간별 견적 1599-3611 (주)드림애드컴"
     body = f"""<section class="hero">{img(s, 'bus-sejong-full.jpg', '외부광고를 붙인 시내버스', lazy=False)}<div class="wrap">
 <span class="kicker">천안 · 아산 · 충남 15개 시·군 · 세종</span>
-<h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원</b><small style="display:block;font-size:15px;font-weight:600;color:#d9dce3;margin-top:8px;letter-spacing:0">부가세 별도 · 1대 1개월 기준</small></h1>
+<h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원부터</b><small style="display:block;font-size:15px;font-weight:600;color:#d9dce3;margin-top:8px;letter-spacing:0">부가세 별도 · 1대 1개월 기준</small></h1>
 <p class="lead">충남 15개 시·군과 세종 시내버스·택시, 삼성 통근버스, 천안 전광판까지. 다른 지역과 매체는 견적으로 안내합니다. (주)드림애드컴이 직접 상담하고 부착합니다.</p>
 <div class="btns"><a class="btn main" href="#quote">무료 견적 받기</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
-<div class="trust"><span>충남 15개 시·군 + 세종</span><span>삼성 통근버스 원청</span><span>천안 전광판 직영</span><span>부착 사진 보고</span></div>
+<div class="trust"><span>충남 15개 시·군 + 세종</span><span>삼성 통근버스</span><span>천안 전광판 직영</span><span>부착 사진 보고</span></div>
 </div></section>
 <div class="bar"><div class="wrap chips"><a href="#bus">시내버스</a><a href="#regions">지역 선택</a><a href="samsung.html">삼성 통근버스</a><a href="taxi.html">택시광고</a><a href="billboard.html">천안 전광판</a><a href="#cases">진행 사례</a><a href="#faq">FAQ</a></div></div>
 <section id="bus"><div class="wrap"><div class="sh"><span class="eb">CITY BUS</span><h2>시내버스 외부광고</h2><p>버스는 매일 같은 노선을 여러 번 돌아, 그 동네 사람에게 같은 광고를 반복해서 보여 줍니다. 병원·분양·학원·지역 행사처럼 한 지역에 이름을 꾸준히 알려야 할 때 맞습니다.</p></div>
 <div class="media" style="border:0;padding-top:0"><div class="ph">{img(s, 'bus-commuter-side.jpg', '분양 광고를 붙인 버스 옆면')}<div class="two">{img(s, 'bus-nonsan-side.jpg', '논산 시내버스 옆면 광고')}{img(s, 'bus-sejong-full.jpg', '세종 시내버스 외부광고')}</div></div><div>
-<h3>천안·아산 시내버스<small>가격 공개</small></h3><p class="d">천안·아산 시내버스 외부광고는 1대 1개월 30만 원입니다. 다른 충남 시·군과 세종은 노선과 대수에 따라 견적을 드립니다.</p>
-{spec_table([("광고료", '<span class="price">천안·아산 1대 월 30만 원</span> (부가세 별도)'), ("광고면", "차량 옆면(차도 쪽·인도 쪽) · 뒷면 — 차종·운수사별로 다름"), ("과금 단위", "1대 · 1개월"), ("다른 지역", "충남 15개 시·군·세종: 노선·대수별 견적"), ("디자인", "직접 제작 또는 시안 제작 지원")])}
+<h3>천안·아산 시내버스<small>가격 공개</small></h3><p class="d">천안·아산 시내버스 외부광고는 1대 한 달 30만 원부터입니다(제작·부착비 별도). 다른 충남 시·군과 세종은 노선과 대수에 따라 견적을 드립니다.</p>
+{spec_table([("광고료", '<span class="price">천안·아산 1대 월 30만 원부터</span> (부가세 별도)'), ("광고면", "차량 옆면(차도 쪽·인도 쪽) · 뒷면 — 차종·운수사별로 다름"), ("과금 단위", "1대 · 1개월"), ("다른 지역", "충남 15개 시·군·세종: 노선·대수별 견적"), ("디자인", "직접 제작 또는 시안 제작 지원")])}
 <div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="시내버스">시내버스 견적</a></div></div></div></div></section>
 <section class="gray" id="regions"><div class="wrap"><div class="sh"><span class="eb">REGIONS</span><h2>충남 15개 시·군과 세종, 모두 진행합니다</h2><p>지역을 누르면 아래 견적 칸에 채워집니다. 여러 지역을 함께 하셔도 됩니다.</p></div>
 <div class="regions">{reg}</div></div></section>
 <section><div class="wrap"><div class="sh"><span class="eb">MEDIA</span><h2>함께 진행하는 교통·옥외 광고</h2><p>같은 지역에 버스·택시·전광판을 묶으면 손님이 더 자주 보게 됩니다.</p></div>
 <div class="grid g3">
-<a class="card" href="samsung.html">{img(s, 'bus-samsung-side.jpg', '삼성 통근버스 옆면 광고')}<div class="bd"><span class="tag">원청</span><h3>삼성 통근버스 광고</h3><p>천안·아산 출퇴근 노선을 매일 도는 큰 버스. 드림애드컴이 원청으로 직접 진행합니다.</p><span class="more">자세히 보기 →</span></div></a>
+<a class="card" href="samsung.html">{img(s, 'bus-samsung-side.jpg', '삼성 통근버스 옆면 광고')}<div class="bd"><span class="tag">직접 부착</span><h3>삼성 통근버스 광고</h3><p>천안·아산 출퇴근 노선을 매일 도는 큰 버스. 드림애드컴이 통근버스들과 계약해 직접 진행합니다.</p><span class="more">자세히 보기 →</span></div></a>
 <a class="card" href="taxi.html">{img(s, 'taxi-side.jpg', '양옆에 광고를 붙인 천안 택시')}<div class="bd"><span class="tag">16곳</span><h3>택시 외부광고</h3><p>충남 15개 시·군과 세종. 택시 양옆 약 220×145cm, 골목·상가까지 다닙니다.</p><span class="more">자세히 보기 →</span></div></a>
 <a class="card" href="billboard.html">{img(s, 'billboard-cheonho.jpg', '신부동 사거리 천호빌딩 곡선형 전광판')}<div class="bd"><span class="tag">직영</span><h3>천안 전광판 광고</h3><p>신부동 천호빌딩 곡선형·쌍용동 일봉산네거리 직영, 1구좌 20초.</p><span class="more">자세히 보기 →</span></div></a>
 </div></div></section>
@@ -488,25 +488,25 @@ def build_bus():
 <section id="cases"><div class="wrap"><div class="sh"><span class="eb">CASES</span><h2>실제로 붙인 버스광고</h2><p>드림애드컴이 진행한 충남·세종 버스 외부광고입니다.</p></div><div class="grid g4">{bus_cases(s)}</div></div></section>
 {faq_block(BUS_FAQ)}
 {quote_block(s, '버스·택시 광고 견적', BUS_Q, '지역·대수·기간을 알려 주세요', '모르는 칸은 비워 두셔도 됩니다. 업종과 지역만 알려 주셔도 맞는 매체를 추천해 드립니다.')}"""
-    write(s, "index.html", page(s, cfg, "index.html", "천안·아산 시내버스 광고 1대 월 30만 원 | 충남·세종 버스·택시 광고 - 드림애드컴", desc, body, None, faq=BUS_FAQ,
+    write(s, "index.html", page(s, cfg, "index.html", "천안·아산 시내버스 광고 1대 월 30만 원부터 | 충남·세종 버스·택시 광고 - 드림애드컴", desc, body, None, faq=BUS_FAQ,
         extra_ld=[{"@type": "Service", "name": "충남·세종 시내버스 외부광고", "serviceType": "버스광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "AdministrativeArea", "name": r} for r in REG],
                    "offers": {"@type": "Offer", "price": "300000", "priceCurrency": "KRW", "description": "천안·아산 시내버스 외부광고 1대 1개월 (부가세 별도)", "eligibleRegion": [{"@type": "City", "name": "천안"}, {"@type": "City", "name": "아산"}]}}]))
 
     # 삼성 통근버스
-    body = f"""<div class="wrap page-hero"><span class="tag">원청 직접 진행</span><h1>삼성 통근버스 광고</h1><p>천안·아산을 오가는 삼성 통근버스 외부광고는 (주)드림애드컴이 원청으로 직접 진행합니다. 출퇴근 시간마다 같은 길을 지나 아파트 단지와 정류장 앞을 돌기 때문에, 지역 직장인과 주민에게 매일 같은 광고가 보입니다.</p></div>
+    body = f"""<div class="wrap page-hero"><span class="tag">통근버스 광고 계약·직접 부착</span><h1>삼성 통근버스 광고</h1><p>천안·아산을 오가는 삼성 통근버스 외부광고는 (주)드림애드컴이 통근버스들과 계약해 직접 진행합니다. 출퇴근 시간마다 같은 길을 지나 아파트 단지와 정류장 앞을 돌기 때문에, 지역 직장인과 주민에게 매일 같은 광고가 보입니다.</p></div>
 <section style="padding-top:24px"><div class="wrap">
 <div class="media" style="border:0"><div class="ph">{img(s, 'bus-samsung-side.jpg', '병원 광고를 붙인 삼성 통근버스 옆면', lazy=False)}<div class="two">{img(s, 'bus-commuter-rear.jpg', '통근버스 뒷면 분양 광고')}{img(s, 'bus-commuter-side.jpg', '통근버스 옆면 분양 광고')}</div></div><div>
-<h3>통근버스 외부광고<small>원청</small></h3><p class="d">시내버스보다 차체가 커서 광고면이 넓고, 정해진 출퇴근 노선을 하루 여러 번 오갑니다.</p>
-{spec_table([("운행 지역", "천안 · 아산 주요 노선"), ("광고면", "차량 옆면 · 뒷면"), ("과금 단위", "1대 · 1개월"), ("광고료", '<span class="price">노선·대수·기간별 견적</span> (부가세 별도)'), ("진행", "드림애드컴 원청 직접 진행")])}
+<h3>통근버스 외부광고<small>직접 부착</small></h3><p class="d">시내버스보다 차체가 커서 광고면이 넓고, 정해진 출퇴근 노선을 하루 여러 번 오갑니다.</p>
+{spec_table([("운행 지역", "천안 · 아산 주요 노선"), ("광고면", "차량 옆면 · 뒷면"), ("과금 단위", "1대 · 1개월"), ("광고료", '<span class="price">노선·대수·기간별 견적</span> (부가세 별도)'), ("진행", "통근버스들과 계약, 드림애드컴 직접 부착")])}
 <div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="삼성 통근버스">통근버스 견적</a></div></div></div>
 <div class="media"><div class="ph">{img(s, 'bus-samsung-route.jpg', '삼성 통근버스 천안·아산 주요 노선도')}</div><div><h3>천안·아산 주요 노선</h3><p class="d">아파트 단지, 정류장, 상가가 있는 천안·아산 생활권을 지납니다. 원하시는 지역을 지나는 노선을 골라 상담해 드립니다.</p></div></div>
 </div></section>
 {steps_block(BUS_STEPS)}
 {quote_block(s, '삼성 통근버스 광고 견적', BUS_Q, '통근버스 광고 견적 받기', '대수와 기간을 알려 주시면 노선을 확인해 견적을 드립니다.')}"""
-    write(s, "samsung.html", page(s, cfg, "samsung.html", "삼성 통근버스 광고 | 천안·아산 통근버스 외부광고 원청 - 드림애드컴", "천안·아산 삼성 통근버스 외부광고, (주)드림애드컴이 원청으로 직접 진행. 출퇴근 노선을 매일 반복 운행, 옆면·뒷면 광고. 노선·대수·기간별 견적 1599-3611", body, [("삼성 통근버스 광고", "samsung.html")], og_img="bus-samsung-side.jpg"))
+    write(s, "samsung.html", page(s, cfg, "samsung.html", "삼성 통근버스 광고 | 천안·아산 통근버스 외부광고 - 드림애드컴", "천안·아산 삼성 통근버스 외부광고, (주)드림애드컴이 통근버스들과 계약해 직접 진행. 출퇴근 노선을 매일 반복 운행, 옆면·뒷면 광고. 노선·대수·기간별 견적 1599-3611", body, [("삼성 통근버스 광고", "samsung.html")], og_img="bus-samsung-side.jpg"))
 
     # 택시
-    TAXI_FAQ = BUS_FAQ[4:5] + [("택시 광고는 몇 대부터 하나요?", "지역과 기간에 따라 다릅니다. 원하시는 지역과 대수를 알려 주시면 가능한 택시를 확인해 안내해 드립니다."), ("여러 지역을 함께 할 수 있나요?", "네. 예산·홍성처럼 여러 시·군을 함께 하시는 광고주도 많습니다.")]
+    TAXI_FAQ = BUS_FAQ[4:5] + [("택시 광고는 몇 대부터 하나요?", "지역과 기간에 따라 다릅니다. 원하시는 지역과 대수를 알려 주시면 가능한 택시를 확인해 안내해 드립니다."), ("여러 지역을 함께 할 수 있나요?", "네. 여러 시·군을 묶어서도 진행할 수 있습니다.")]
     body = f"""<div class="wrap page-hero"><span class="tag">충남 15개 시·군 · 세종</span><h1>충남·세종 택시광고</h1><p>천안·아산부터 서산·당진·홍성·예산까지 충남 15개 시·군과 세종의 택시 외부광고를 (주)드림애드컴이 직접 진행합니다. 택시는 정해진 노선 없이 동네 골목, 상가, 병원, 역 앞까지 다닙니다.</p></div>
 <section style="padding-top:24px"><div class="wrap">
 <div class="media" style="border:0"><div class="ph">{img(s, 'taxi-side.jpg', '양옆에 타이어뱅크 광고를 붙인 천안 택시', lazy=False)}<div class="two">{img(s, 'taxi-hongseong.jpg', '홍성 택시 외부광고 병원 사례')}{img(s, 'taxi-yesan.jpg', '예산 택시 외부광고 병원 사례')}</div></div><div>
@@ -519,7 +519,7 @@ def build_bus():
 {steps_block(BUS_STEPS)}
 {faq_block(TAXI_FAQ)}
 {quote_block(s, '택시 광고 견적', BUS_Q, '택시 광고 견적 받기', '지역과 대수, 기간을 알려 주시면 가능한 택시를 확인해 드립니다.')}"""
-    write(s, "taxi.html", page(s, cfg, "taxi.html", "충남 택시광고 | 천안·아산·서산·당진·홍성 등 15개 시·군·세종 택시 외부광고 - 드림애드컴", "충남 15개 시·군과 세종 택시 외부광고 직접 진행. 택시 양옆 약 220×145cm, 1대·1개월 단위, 지역·대수·기간별 견적. 서울대정병원·타이어뱅크 사례. 상담 1599-3611", body, [("택시광고", "taxi.html")], faq=TAXI_FAQ, og_img="taxi-side.jpg",
+    write(s, "taxi.html", page(s, cfg, "taxi.html", "충남·세종 택시광고 | 천안·아산·서산·당진·홍성 등 15개 시·군·세종 택시 외부광고 - 드림애드컴", "충남 15개 시·군과 세종 택시 외부광고 직접 진행. 택시 양옆 약 220×145cm, 1대·1개월 단위, 지역·대수·기간별 견적. 서울대정병원·타이어뱅크 사례. 상담 1599-3611", body, [("택시광고", "taxi.html")], faq=TAXI_FAQ, og_img="taxi-side.jpg",
         extra_ld=[{"@type": "Service", "name": "충남·세종 택시 외부광고", "serviceType": "택시광고", "provider": {"@id": ORG_ID}, "areaServed": [{"@type": "AdministrativeArea", "name": r} for r in REG]}]))
 
     # 전광판
@@ -547,12 +547,12 @@ def build_bus():
 
     llms = f"""# 드림애드컴 충남·세종 버스·택시·전광판 광고
 
-> (주)드림애드컴은 천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고(원청), 천안 전광판(직영)을 진행합니다. 상담 {TEL} · {MAIL} · 본사 {ADDR}
+> (주)드림애드컴은 천안·아산 시내버스, 충남 15개 시·군과 세종 버스·택시 외부광고, 삼성 통근버스 광고, 천안 전광판(직영)을 진행합니다. 상담 {TEL} · {MAIL} · 본사 {ADDR}
 
 ## 핵심 사실
-- 천안·아산 시내버스 외부광고: 1대 1개월 30만 원(부가세 별도)
+- 천안·아산 시내버스 외부광고: 1대 한 달 30만 원부터(부가세 별도, 제작·부착비 별도)
 - 진행 지역: 천안, 아산, 공주, 보령, 서산, 논산, 계룡, 당진, 금산, 부여, 서천, 청양, 홍성, 예산, 태안, 세종
-- 삼성 통근버스(천안·아산) 외부광고: 드림애드컴 원청, 노선·대수·기간별 견적
+- 삼성 통근버스(천안·아산) 외부광고: 통근버스들과 계약(삼성과 직접 계약 아님), 노선·대수·기간별 견적
 - 택시 외부광고: 양옆 2면 약 220×145cm, 1대·1개월 단위, 지역·대수·기간별 견적
 - 천안 전광판: 신부동 사거리 천호빌딩 곡선형(동남구 만남로 58, 직영), 쌍용동 일봉산네거리 15m×10m(직영), 민현빌딩·남파오거리 상담, 1구좌 20초
 

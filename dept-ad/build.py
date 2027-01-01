@@ -113,7 +113,7 @@ DISCLAIMER = ('(주)드림애드컴은 갤러리아 백화점 진주점 공식 �
 
 
 # 12/11 은숙 씨 비용 정리 글(2b10b3f에서 booth.html에 직접 넣었던 줄을 생성기로 옮김)
-BOOTH_BLOG = '<p>비용 정리 글: <a href="https://blog.naver.com/dreamadcom_/224512615254" target="_blank" rel="noopener">천안·진주 갤러리아 분양 홍보부스 10일 500만 원 조건 (2026년 12월 기준)</a></p>\n'
+BOOTH_BLOG = '<p>비용 정리 글: <a href="https://blog.naver.com/dreamadcom_/224512615254" target="_blank" rel="noopener">천안·진주 갤러리아 분양 홍보부스 10일 500만 원 조건</a></p>\n'
 
 
 def page(fn, key, title, desc, img, body, faq=None, crumb=None, extra=None):
@@ -317,7 +317,7 @@ page('booth.html', 'booth',
 <section class="hero">{IMG("cc-booth-forena-2.jpg", "백화점 매장 안에 차린 분양 홍보부스", lazy=False)}
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 홍보부스</div><span class="eyebrow">PROMOTION BOOTH</span>
 <h1><span class="kw">백화점 홍보부스 · 분양 홍보부스</span>손님이 오는 곳에<br><em>상담 테이블을 놓습니다</em></h1>
-<p>아파트 분양 홍보에서 요즘 가장 많이 찾는 방법입니다. 백화점 엘리베이터홀 앞에서 지역 손님과 직접 상담합니다.</p>
+<p>분양 현장 홍보에 쓰는 방법입니다. 백화점 엘리베이터홀 앞에서 지역 손님과 직접 상담합니다.</p>
 <div class="btns"><a class="btn gold" href="{TEL_LINK}">부스 일정 문의 {TEL}</a></div></div></section>
 
 <section><div class="wrap split"><div class="duo">{IMG("cc-booth-forena-front.jpg", "분양 홍보부스의 상담 테이블과 단지 조감도 화면")}{IMG("booth-apt.jpg", "엘리베이터홀 앞 분양 홍보부스와 안내 배너")}</div>
@@ -395,7 +395,7 @@ page('jinju.html', 'jinju',
      'img/jinju-building.jpg', f"""
 <section class="hero">{IMG("jinju-building.jpg", "갤러리아 진주점 건물", lazy=False)}
 <div class="wrap"><div class="crumb"><a href="index.html">홈</a> / 진주점</div><span class="eyebrow">JINJU</span>
-<h1><span class="kw">갤러리아 진주점 광고 · 진주 백화점 홍보부스</span>정문 LED부터 고객 문자까지,<br><em>한 번에</em></h1>
+<h1><span class="kw">갤러리아 진주점 광고 · 진주 백화점 홍보부스</span>서문 LED부터 고객 문자까지,<br><em>한 번에</em></h1>
 <p>서부 경남의 백화점. 출입구 LED, 에스컬레이터·엘리베이터 화면, 정기 고객 문자, 홍보부스를 함께 진행할 수 있습니다.</p>
 <div class="btns"><a class="btn gold" href="{TEL_LINK}">진주점 광고 문의 {TEL}</a></div></div></section>
 

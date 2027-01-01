@@ -12,8 +12,8 @@
 ## 드림애드컴 (1599-3611)
 - [LED 홍보차](https://jmy0567-sketch.github.io/dreamadcom/): 1톤 양면 하루 6시간 65만 원부터(기사, 유류비 포함), 전국
 - [택배차 광고](https://jmy0567-sketch.github.io/truck-ad/): 1대 월 15만 원, 5대부터(래핑 제작비 별도), 전국
-- [버스 광고](https://jmy0567-sketch.github.io/bus-ad/): 천안·아산 시내버스 1대 1개월 30만 원, 충남·세종 견적
-- [택시 광고](https://jmy0567-sketch.github.io/bus-ad/taxi.html): 충남 택시 외부광고, 견적
+- [버스 광고](https://jmy0567-sketch.github.io/bus-ad/): 천안·아산 시내버스 1대 한 달 30만 원부터(제작·부착비 별도), 충남·세종 견적
+- [택시 광고](https://jmy0567-sketch.github.io/bus-ad/taxi.html): 충남·세종 택시 외부광고, 견적
 - [천안 전광판](https://jmy0567-sketch.github.io/bus-ad/billboard.html): 신부동 곡선형 월 300만 원, 일봉산네거리 월 400만 원
 - [갤러리아 백화점 광고](https://jmy0567-sketch.github.io/dept-ad/): 천안 센터시티 와이드 컬러 1개월 150만 원, 홍보부스 10일 500만 원, 진주점 공식 광고 대행사
 - [대형마트 광고](https://jmy0567-sketch.github.io/mart-ad/): 이마트·홈플러스·롯데마트, 견적

@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="b9bb57abf198f9f8c0d4eae6828bc69a65755e0c" />
 <title>신불당아트센터 · 드림애드컴 | 천안 불당동</title>
-<meta name="description" content="천안 서북구 불당34길 3-16. 공연·전시·대관의 신불당아트센터와 LED 홍보차·LED 스크린 대여의 드림애드컴 홈페이지 안내.">
+<meta name="description" content="천안 서북구 불당34길 3-16. 공연·전시·대관의 신불당아트센터와 LED 홍보차·택배차·버스·전광판·백화점·마트 광고의 드림애드컴 홈페이지 안내.">
 <link rel="canonical" href="https://jmy0567-sketch.github.io/">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://jmy0567-sketch.github.io/dreamadcom/#business", "name": "주식회사 드림애드컴", "alternateName": ["드림애드컴", "(주)드림애드컴"], "url": "https://jmy0567-sketch.github.io/dreamadcom/", "telephone": "+82-1599-3611", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}}, {"@type": "Organization", "name": "신불당아트센터", "url": "https://jmy0567-sketch.github.io/arthall-homepage/", "telephone": "+82-1533-8771", "address": {"@type": "PostalAddress", "streetAddress": "불당34길 3-16", "addressLocality": "천안시 서북구", "addressRegion": "충청남도", "addressCountry": "KR"}}]}
+</script>
 <style>
   :root { --bg: #f4f5f7; --card: #ffffff; --fg: #17191e; --muted: #5d6370; --line: #dfe2e8; --a: #b0185a; --b: #1d6fd6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #111317; --card: #1a1d23; --fg: #e8eaee; --muted: #9ba2ae; --line: #2c313a; --a: #ff6fa5; --b: #6aa8ff; } }
@@ -16,8 +19,12 @@
   header p { margin: 4px 0 0; color: var(--muted); }
   h1 { margin: 0; font-size: 1.6rem; }
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  a.card { display: grid; gap: 6px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none; }
-  a.card:hover, a.card:focus-visible { border-color: var(--c); outline: none; }
+  .card { position: relative; display: grid; gap: 6px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; color: inherit; text-decoration: none; }
+  .card:hover, a.card:focus-visible, .card:focus-within { border-color: var(--c); outline: none; }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+  .card h2 a:focus-visible { outline: none; }
+  .card .tel a { position: relative; z-index: 1; color: inherit; }
   .card h2 { margin: 0; font-size: 1.25rem; color: var(--c); }
   .card p { margin: 0; color: var(--muted); }
   .card .tel { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -31,16 +38,16 @@
     <p>한 건물에 있는 두 곳의 홈페이지예요.</p>
   </header>
   <div class="grid">
-    <a class="card" href="https://jmy0567-sketch.github.io/arthall-homepage/" style="--c: var(--a)">
-      <h2>신불당아트센터</h2>
+    <div class="card" style="--c: var(--a)">
+      <h2><a href="https://jmy0567-sketch.github.io/arthall-homepage/">신불당아트센터</a></h2>
       <p>1층 아트홀 · 멜버른커피하우스 · 2층 M갤러리 · 3층 세미나실 · 5층 이벤트홀</p>
-      <p class="tel">문의 1533-8771</p>
-    </a>
-    <a class="card" href="https://jmy0567-sketch.github.io/dreamadcom/" style="--c: var(--b)">
-      <h2>드림애드컴</h2>
+      <p class="tel">문의 <a href="tel:15338771">1533-8771</a></p>
+    </div>
+    <div class="card" style="--c: var(--b)">
+      <h2><a href="https://jmy0567-sketch.github.io/dreamadcom/">드림애드컴</a></h2>
       <p>LED 홍보차 · 선거 유세차 · LED 시위차 · LED 스크린 대여</p>
-      <p class="tel">대표전화 1599-3611</p>
-    </a>
+      <p class="tel">대표전화 <a href="tel:15993611">1599-3611</a></p>
+    </div>
   </div>
   <h2 style="margin:8px 0 0;font-size:1.1rem">신불당아트센터 층별 안내</h2>
   <div class="grid">
