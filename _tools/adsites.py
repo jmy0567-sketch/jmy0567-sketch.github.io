@@ -200,7 +200,7 @@ def page(site, cfg, fn, title, desc, body, crumbs, extra_ld=None, faq=None, og_i
 <div><h4>안내</h4><ul>{links}</ul></div>
 <p class="copy">드림애드컴의 다른 광고: {other}<br>© 2026 (주)드림애드컴 DreamAdcom</p>
 </div></footer>
-<div class="fixbar"><a class="t" href="{TEL_LINK}">☎ 전화 상담</a><a class="s" href="#quote">✉ 문자 견적</a></div>
+<div class="fixbar"><a class="t" href="{TEL_LINK}">☎ 전화 상담</a><a class="s" href="#quote">✉ 문자 상담</a></div>
 {QUOTE_JS}
 {analytics(site, cfg['nad'], cfg['cat'])}
 </body>
@@ -222,7 +222,7 @@ def quote_block(site, title, fields, heading, sub):
 <div class="sh"><span class="eb">FREE QUOTE</span><h2>{heading}</h2><p>{sub}</p></div>
 <form class="quote" id="qf" data-title="{esc(title)}">
 {''.join(pair)}
-<button class="btn main" type="submit">견적 요청 문자 작성</button>
+<button class="btn main" type="submit">상담 요청 문자 작성</button>
 <a class="btn line" href="{TEL_LINK}">바로 전화하기 {TEL}</a>
 <small>누르면 휴대폰 문자 창이 열리고 위 내용이 채워집니다. 보내 주시면 담당자가 확인해 연락드립니다. 이 화면은 내용을 저장하지 않습니다. 문자 창이 열리지 않으면 전화나 이메일 {MAIL}로 보내 주세요.</small>
 </form></div></section>"""
@@ -245,7 +245,7 @@ def media_block(site, mid, name, badge, desc, photos, rows, note=""):
     b = f'<small>{badge}</small>' if badge else ''
     return f"""<div class="media" id="{mid}"><div class="ph">{ph}</div><div>
 <h3>{name}{b}</h3><p class="d">{desc}</p>{spec_table(rows)}{f'<p class="note">{note}</p>' if note else ''}
-<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 매체" data-val="{esc(name)}">이 매체로 견적</a></div></div></div>"""
+<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 매체" data-val="{esc(name)}">이 매체로 상담</a></div></div></div>"""
 
 def write(site, fn, s):
     open(os.path.join(ROOT, site, fn), "w", encoding="utf-8", newline="\n").write(s)
@@ -301,7 +301,7 @@ def build_mart():
 <span class="kicker">이마트 · 홈플러스 · 롯데마트 매장 광고</span>
 <h1>우리 동네 손님이 장 보는 그 마트에,<br><b>원하는 지점만 골라</b> 광고하세요</h1>
 <p class="lead">쇼핑카트, 무빙워크, 와이드칼라, 매장 영상까지. (주)드림애드컴이 전국 대형마트 광고를 지점·매체별로 안내하고 부착까지 진행합니다.</p>
-<div class="btns"><a class="btn main" href="#quote">무료 견적 받기</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
+<div class="btns"><a class="btn main" href="#quote">무료 상담 요청</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
 <div class="trust"><span>전국 3사 지점 선택</span><span>매체 8가지</span><span>시안 제작 지원</span><span>부착 사진 보고</span></div>
 </div></section>
 <div class="bar"><div class="wrap chips"><a href="emart.html#cart">쇼핑카트</a><a href="emart.html#movingwalk">무빙워크</a><a href="emart.html#widecolor">와이드칼라</a><a href="emart.html#livetv">매장 영상</a><a href="emart.html#pop">주차장 POP</a><a href="homeplus.html#toilet">화장실 액자</a><a href="lotte.html#door">자동문 랩핑</a><a href="#cases">진행 사례</a><a href="#faq">FAQ</a></div></div>
@@ -467,7 +467,7 @@ def build_bus():
 <span class="kicker">천안 · 아산 · 충남 15개 시·군 · 세종</span>
 <h1>천안·아산 시내버스 광고<br><b>1대 월 30만 원부터</b><small style="display:block;font-size:15px;font-weight:600;color:#d9dce3;margin-top:8px;letter-spacing:0">부가세 별도 · 1대 1개월 기준</small></h1>
 <p class="lead">충남 15개 시·군과 세종 시내버스·택시, 삼성 통근버스, 천안 전광판까지. 다른 지역과 매체는 견적으로 안내합니다. (주)드림애드컴이 직접 상담하고 부착합니다.</p>
-<div class="btns"><a class="btn main" href="#quote">무료 견적 받기</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
+<div class="btns"><a class="btn main" href="#quote">무료 상담 요청</a><a class="btn ghost" href="{TEL_LINK}">☎ {TEL}</a></div>
 <div class="trust"><span>충남 15개 시·군 + 세종</span><span>삼성 통근버스</span><span>천안 전광판 직영</span><span>부착 사진 보고</span></div>
 </div></section>
 <div class="bar"><div class="wrap chips"><a href="#bus">시내버스</a><a href="#regions">지역 선택</a><a href="samsung.html">삼성 통근버스</a><a href="taxi.html">택시광고</a><a href="billboard.html">천안 전광판</a><a href="#cases">진행 사례</a><a href="#faq">FAQ</a></div></div>
@@ -475,7 +475,7 @@ def build_bus():
 <div class="media" style="border:0;padding-top:0"><div class="ph">{img(s, 'bus-commuter-side.jpg', '분양 광고를 붙인 버스 옆면')}<div class="two">{img(s, 'bus-nonsan-side.jpg', '논산 시내버스 옆면 광고')}{img(s, 'bus-sejong-full.jpg', '세종 시내버스 외부광고')}</div></div><div>
 <h3>천안·아산 시내버스<small>가격 공개</small></h3><p class="d">천안·아산 시내버스 외부광고는 1대 한 달 30만 원부터입니다(제작·부착비 별도). 다른 충남 시·군과 세종은 노선과 대수에 따라 견적을 드립니다.</p>
 {spec_table([("광고료", '<span class="price">천안·아산 1대 월 30만 원부터</span> (부가세 별도)'), ("광고면", "차량 옆면(차도 쪽·인도 쪽) · 뒷면 — 차종·운수사별로 다름"), ("과금 단위", "1대 · 1개월"), ("다른 지역", "충남 15개 시·군·세종: 노선·대수별 견적"), ("디자인", "직접 제작 또는 시안 제작 지원")])}
-<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="시내버스">시내버스 견적</a></div></div></div></div></section>
+<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="시내버스">시내버스 상담</a></div></div></div></div></section>
 <section class="gray" id="regions"><div class="wrap"><div class="sh"><span class="eb">REGIONS</span><h2>충남 15개 시·군과 세종, 모두 진행합니다</h2><p>지역을 누르면 아래 견적 칸에 채워집니다. 여러 지역을 함께 하셔도 됩니다.</p></div>
 <div class="regions">{reg}</div></div></section>
 <section><div class="wrap"><div class="sh"><span class="eb">MEDIA</span><h2>함께 진행하는 교통·옥외 광고</h2><p>같은 지역에 버스·택시·전광판을 묶으면 손님이 더 자주 보게 됩니다.</p></div>
@@ -498,7 +498,7 @@ def build_bus():
 <div class="media" style="border:0"><div class="ph">{img(s, 'bus-samsung-side.jpg', '병원 광고를 붙인 삼성 통근버스 옆면', lazy=False)}<div class="two">{img(s, 'bus-commuter-rear.jpg', '통근버스 뒷면 분양 광고')}{img(s, 'bus-commuter-side.jpg', '통근버스 옆면 분양 광고')}</div></div><div>
 <h3>통근버스 외부광고<small>직접 부착</small></h3><p class="d">시내버스보다 차체가 커서 광고면이 넓고, 정해진 출퇴근 노선을 하루 여러 번 오갑니다.</p>
 {spec_table([("운행 지역", "천안 · 아산 주요 노선"), ("광고면", "차량 옆면 · 뒷면"), ("과금 단위", "1대 · 1개월"), ("광고료", '<span class="price">노선·대수·기간별 견적</span> (부가세 별도)'), ("진행", "통근버스들과 계약, 드림애드컴 직접 부착")])}
-<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="삼성 통근버스">통근버스 견적</a></div></div></div>
+<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="삼성 통근버스">통근버스 상담</a></div></div></div>
 <div class="media"><div class="ph">{img(s, 'bus-samsung-route.jpg', '삼성 통근버스 천안·아산 주요 노선도')}</div><div><h3>천안·아산 주요 노선</h3><p class="d">아파트 단지, 정류장, 상가가 있는 천안·아산 생활권을 지납니다. 원하시는 지역을 지나는 노선을 골라 상담해 드립니다.</p></div></div>
 </div></section>
 {steps_block(BUS_STEPS)}
@@ -512,7 +512,7 @@ def build_bus():
 <div class="media" style="border:0"><div class="ph">{img(s, 'taxi-side.jpg', '양옆에 타이어뱅크 광고를 붙인 천안 택시', lazy=False)}<div class="two">{img(s, 'taxi-hongseong.jpg', '홍성 택시 외부광고 병원 사례')}{img(s, 'taxi-yesan.jpg', '예산 택시 외부광고 병원 사례')}</div></div><div>
 <h3>택시 외부광고<small>양옆 2면</small></h3><p class="d">한 지역 안에서 이름을 꾸준히 보여야 하는 병원, 학원, 가게, 지역 행사 홍보에 맞습니다.</p>
 {spec_table([("광고면", "택시 양옆 2면 · 약 220 × 145cm (차종에 따라 조금 다름)"), ("과금 단위", "1대 · 1개월"), ("지역", "충남 15개 시·군 + 세종"), ("광고료", '<span class="price">지역·대수·기간별 견적</span> (부가세 별도)')])}
-<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="택시">택시 견적</a></div>
+<div class="btns" style="margin-top:14px"><a class="btn main" href="#quote" data-pick="광고 종류" data-val="택시">택시 상담</a></div>
 <p class="note">서울대정병원은 충남 버스 외부광고와 예산·홍성 택시 광고를, 타이어뱅크는 천안·아산 택시 광고를 드림애드컴과 진행했습니다.</p></div></div>
 </div></section>
 <section class="gray"><div class="wrap"><div class="sh"><span class="eb">REGIONS</span><h2>택시광고 진행 지역</h2><p>지역을 누르면 견적 칸에 채워집니다.</p></div><div class="regions">{reg}</div></div></section>

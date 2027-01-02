@@ -269,7 +269,7 @@ page('index.html', 'home',
 <h1><span class="kw">갤러리아 백화점 홍보부스 · 백화점 광고 대행</span>견본주택 열기 전,<br><em>백화점에서 먼저 상담하세요</em></h1>
 <p class="lead">백화점 안에 분양 홍보부스를 차리고, 엘리베이터홀·주차장·디지털 화면에 광고를 겁니다. 드림애드컴이 자리 확인부터 디자인, 게시, 사진 보고까지 맡습니다.</p>
 <p class="hero-price"><b>분양 홍보부스 10일 500만 원</b> <small>천안 센터시티 · 부가세 별도</small><br><span class="p2">와이드 컬러 1개월 150만 원 <small>천안 센터시티 · 부가세 별도</small></span></p>
-<div class="btns btns3"><a class="btn gold" href="#contact">견적 문의</a><a class="btn gold" href="{TEL_LINK}">전화 {TEL}</a><a class="btn line" href="#cases">사례 보기</a></div>
+<div class="btns btns3"><a class="btn gold" href="#contact">상담 요청</a><a class="btn gold" href="{TEL_LINK}">전화 {TEL}</a><a class="btn line" href="#cases">사례 보기</a></div>
 <p class="notice sm">{DISCLAIMER}</p></div></section>
 
 <section class="dark"><div class="wrap"><div class="head"><span class="eyebrow">NUMBERS</span><h2>숫자로 보는 백화점 광고</h2></div>
